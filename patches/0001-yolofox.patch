@@ -332,7 +332,7 @@ index 2c1fbbe0633f6f8a90f400c7c8b8f1d5e4cf0e84..0f1c415cc851851693541a9d5ac6cff3
      LaunchedEffect(useMinimalBottomToolbarWhenEnteringText) {
          if (useMinimalBottomToolbarWhenEnteringText) {
 diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
-index dc1dd162f00a7609e026eb4f4e5d30b1feccad93..6e7346e5bc2ea060fddb4eb4beb1d5964c671012 100644
+index dc1dd162f00a7609e026eb4f4e5d30b1feccad93..b23c6a24ddbb78796801a9686b35eaaa83c09be9 100644
 --- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
 +++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
 @@ -77,7 +77,7 @@ fun BrowserEditToolbar(
@@ -344,6 +344,17 @@ index dc1dd162f00a7609e026eb4f4e5d30b1feccad93..6e7346e5bc2ea060fddb4eb4beb1d596
      editActionsStart: List<Action> = emptyList(),
      editActionsEnd: List<Action> = emptyList(),
      onUrlEdit: (BrowserToolbarQuery) -> Unit = {},
+@@ -95,8 +95,8 @@ fun BrowserEditToolbar(
+             Row(
+                 modifier =
+                     Modifier.fillMaxWidth()
+-                        .padding(all = 8.dp)
+-                        .height(48.dp)
++                        .padding(horizontal = 8.dp, vertical = 6.dp)
++                        .height(52.dp)
+                         .clip(shape = CircleShape)
+                         .background(color = MaterialTheme.colorScheme.surfaceContainerHighest),
+                 verticalAlignment = Alignment.CenterVertically,
 diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserToolbar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserToolbar.kt
 index 796a358ebd7f2aecd432917681ae937249d4b7e0..f354254ec5e5bb13500b0892e0c3f17d11bb859e 100644
 --- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserToolbar.kt

@@ -21,7 +21,7 @@
   const eraseStyle = document.createElement("style");
   const darkStyle = document.createElement("style");
   darkStyle.textContent = `
-    html { background: #ebebeb !important; filter: invert(0.92) hue-rotate(180deg) !important; }
+    html { background: #fff !important; filter: invert(0.92) hue-rotate(180deg) !important; }
     img, video, picture > img, canvas, embed, object, svg image, [style*="background-image"] {
       filter: invert(1) hue-rotate(180deg) !important;
     }
@@ -96,6 +96,10 @@
     closePicker?.();
     const holder = document.createElement("div");
     holder.style.cssText = "all: initial; position: fixed; inset: 0; z-index: 2147483647;";
+    if (darkStyle.isConnected) {
+      // The page is inverted as a whole: invert the panel once more so that it keeps its own colours.
+      holder.style.filter = "invert(1) hue-rotate(180deg)";
+    }
     const root = holder.attachShadow({ mode: "closed" });
     root.innerHTML = `<style>
       .touch { position: fixed; inset: 0; touch-action: pan-y; }
