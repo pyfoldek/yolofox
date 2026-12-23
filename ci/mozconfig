@@ -1,0 +1,11 @@
+# The whole app is compiled from source; Gecko itself comes prebuilt from
+# Mozilla's own build of the same commit (MOZ_ARTIFACT_TASK in the workflow).
+ac_add_options --enable-project=mobile/android
+ac_add_options --enable-android-subproject=fenix
+ac_add_options --enable-artifact-builds
+ac_add_options --target=${YOLO_TARGET:-aarch64-linux-android}
+ac_add_options --enable-update-channel=release
+ac_add_options --disable-tests
+export MOZ_REQUIRE_SIGNING=1
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/objdir-yolofox
+mk_add_options AUTOCLOBBER=1
