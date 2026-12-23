@@ -1,55 +1,58 @@
-# YoloFox
+<p align="center"><img src="docs/icon.svg" width="120" alt="YoloFox"></p>
 
-A full Firefox for Android fork with a big, dense, rounded Material 3 interface in the style of
-[Yologram](https://github.com/pyfoldek/yologram). It is built from Mozilla's Fenix sources
-(Firefox 162.0.2), not a wrapper around a WebView or another browser.
+<h1 align="center">YoloFox</h1>
 
-## What is different
+<p align="center">Firefox для Android, где можно сжечь сайт<br>вместе со всеми его следами</p>
 
-**Look**
-- One accent colour drives every colour in the app; 12 presets, changed without a rebuild.
-- Corner size and row spacing sliders, black theme for OLED screens.
-- Taller pill address bar, card settings with tonal icon tiles, own logo and font.
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android: 8+">
+  <a href="https://github.com/mozilla-firefox/firefox"><img src="https://img.shields.io/badge/%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0-Firefox_162.0.2-6750A4?style=for-the-badge" alt="основа: Firefox 162.0.2"></a>
+  <img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MPL_2.0-4F378B?style=for-the-badge" alt="лицензия: MPL 2.0">
+</p>
 
-**Privacy, on from the first launch**
-- Strict tracking protection, HTTPS-only in every tab, Global Privacy Control.
-- Telemetry, experiments, crash reports, sponsored shortcuts, stories and search suggestions are off.
-- No Mozilla onboarding and no consent screens.
+<p align="center"><a href="https://github.com/pyfoldek/yolofox/releases/latest"><b>Скачать APK</b></a> · <a href="https://yolo.pyfold.org">Все приложения Yolo</a></p>
 
-**Extras** (in the menu of an open page and on the YoloFox screen)
-- *Ghost mode*: nothing goes to history and sites cannot ask for permissions.
-- *Burn site*: closes a site's tabs and deletes its cookies, storage, cache, permissions and history.
-- *Eraser*: tap anything on a page to hide it for good.
-- *Dark page*: darkens one site or all light sites.
-- *uBlock Origin* installs with one tap from Mozilla add-ons.
+Полноценный форк, собранный из исходников Mozilla Fenix, а не обёртка над WebView.
 
-## What still talks to Mozilla
+## Возможности
 
-Add-ons and their updates, Safe Browsing lists, certificate revocation, remote settings of the
-engine, and Firefox Sync if you sign in.
+- **Призрак:** ничего не попадает в историю, сайты не могут просить разрешения
+- **Сжечь сайт:** закрывает вкладки сайта и стирает его куки, хранилище, кэш, разрешения и историю
+- **Ластик:** нажми на любой элемент страницы, и он исчезнет насовсем
+- **Тёмная страница:** затемняет один сайт или все светлые
+- **uBlock Origin** ставится одним нажатием из каталога Mozilla
 
-## Install
+## Приватность с первого запуска
 
-Take `YoloFox-arm64-v8a.apk` from [Releases](https://github.com/pyfoldek/yolofox/releases). It installs
-next to Firefox. On Android 10 and older the older screens keep the default purple accent.
+- Строгая защита от слежки, только HTTPS во всех вкладках, Global Privacy Control
+- Телеметрия, эксперименты, отчёты о сбоях, рекламные ярлыки, истории и поисковые подсказки выключены
+- Нет приветственных экранов Mozilla и окон согласия
 
-**Updates are not automatic.** Security fixes from Mozilla arrive only with a new YoloFox build.
+**Что всё ещё обращается к Mozilla:** дополнения и их обновления, списки Safe Browsing, отзыв сертификатов, удалённые настройки движка и Firefox Sync, если в него войти.
 
-## How it is built
+## Оформление
 
-The repository holds only the changes. GitHub Actions takes the exact Firefox release named in
-`upstream.env`, applies `patches/` and `overlay/`, compiles the app and signs it. Gecko itself is
-Mozilla's own prebuilt binary of the same commit.
+Один цвет управляет всеми цветами приложения, 12 готовых. Скругление и отступы настраиваются, есть чёрная тема для OLED.
 
-| Path | Purpose |
+## Установка
+
+Файл `YoloFox-arm64-v8a.apk` лежит в [Releases](https://github.com/pyfoldek/yolofox/releases). Ставится рядом с Firefox.
+
+> [!IMPORTANT]
+> Обновления не приходят сами. Исправления безопасности Mozilla появляются только с новой сборкой YoloFox.
+
+## Как устроен
+
+В репозитории лежат только изменения. GitHub Actions берёт выпуск Firefox из `upstream.env`, накладывает `patches/` и `overlay/`, собирает и подписывает приложение. Движок Gecko — готовая сборка Mozilla из того же коммита.
+
+| Путь | Зачем |
 |---|---|
-| `patches/` | edits to Firefox files |
-| `overlay/` | new files |
-| `tools/apply.sh` | puts both onto a clean checkout |
-| `tools/export.sh` | saves edits made in `upstream/` back |
-| `tools/colors.py`, `tools/brand.py` | regenerate XML colours and the logo |
-| `ci/smoke.sh` | walks through the app on an emulator and takes screenshots |
+| `patches/` | правки файлов Firefox |
+| `overlay/` | новые файлы |
+| `tools/apply.sh` | накладывает то и другое на чистые исходники |
+| `tools/export.sh` | сохраняет правки из `upstream/` обратно |
+| `tools/colors.py`, `tools/brand.py` | цвета XML и логотип |
 
-Code is under the [MPL 2.0](https://www.mozilla.org/MPL/2.0/), the font under the
-[OFL](brand/OFL.txt). Firefox is a trademark of the Mozilla Foundation; this project is not affiliated
-with Mozilla.
+## Лицензия
+
+Код под [MPL 2.0](https://www.mozilla.org/MPL/2.0/), шрифт под [OFL](brand/OFL.txt). Firefox является товарным знаком Mozilla Foundation, проект с Mozilla не связан.
