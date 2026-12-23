@@ -21,12 +21,13 @@ import org.json.JSONObject
 import org.mozilla.fenix.R
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.getPreferenceKey
+import org.mozilla.fenix.settings.ShortcutType
 import org.mozilla.fenix.utils.Settings
 
 /** Everything YoloFox adds to the browser and that is not a screen. */
 object YoloFox {
     private const val PREFS = "yolofox"
-    private const val DEFAULTS_VERSION = 1
+    private const val DEFAULTS_VERSION = 2
 
     private lateinit var prefs: SharedPreferences
 
@@ -51,8 +52,11 @@ object YoloFox {
         YoloTheme.load(context)
         prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         ghost = prefs.getBoolean("ghost", false)
-        if (prefs.getInt("defaults", 0) < DEFAULTS_VERSION) {
-            writePrivateDefaults(context)
+        val written = prefs.getInt("defaults", 0)
+        if (written < DEFAULTS_VERSION) {
+            // An update changes only what is new in it and keeps everything else as the user has set it.
+            if (written < 1) writePrivateDefaults(context)
+            writeLayoutDefaults(context)
             prefs.edit { putInt("defaults", DEFAULTS_VERSION) }
         }
     }
@@ -64,7 +68,25 @@ object YoloFox {
         ghost = enabled
         prefs.edit { putBoolean("ghost", enabled) }
         applyGhost(context.components.core.engine, context.components.settings)
+        tell(PageHelper.PLACE)
     }
+
+    fun isOn(helper: PageHelper): Boolean = prefs.getBoolean(helper.key, true)
+
+    fun setHelper(helper: PageHelper, enabled: Boolean) {
+        prefs.edit { putBoolean(helper.key, enabled) }
+        tell(helper)
+    }
+
+    /** Reading positions are a kind of history, so ghost mode does not keep them. */
+    private fun tell(helper: PageHelper) =
+        send("flag") {
+            put("key", helper.key)
+            put("on", isOn(helper) && !(helper == PageHelper.PLACE && ghost))
+        }
+
+    /** Deletes the reading positions of all pages; goes together with deleting the history. */
+    fun forgetPlaces() = send("forgetPlaces")
 
     /** Ghost mode also turns on stronger protection against fingerprinting in normal tabs. */
     fun applyGhost(engine: Engine, settings: Settings) {
@@ -79,6 +101,9 @@ object YoloFox {
 
     /** Starts picking elements to hide on the page the user is looking at. */
     fun eraseElement() = send("erase")
+
+    /** Shows the video speed buttons on the page the user is looking at. */
+    fun showSpeed() = send("speedPanel")
 
     /** Switches the dark look of the current site only. */
     fun toggleDarkSite() = send("darkSite")
@@ -163,12 +188,33 @@ object YoloFox {
                 R.string.pref_key_https_only,
                 R.string.pref_key_https_only_in_all_tabs,
                 R.string.pref_key_enable_oled_theme,
-                R.string.pref_key_toolbar_bottom,
             )
         context.getSharedPreferences(Settings.FENIX_PREFERENCES, Context.MODE_PRIVATE).edit {
             off.forEach { putBoolean(context.getPreferenceKey(it), false) }
             on.forEach { putBoolean(context.getPreferenceKey(it), true) }
-            putBoolean(context.getPreferenceKey(R.string.pref_key_toolbar_top), false)
         }
     }
+
+    /** A large address bar pinned to the top and the buttons pinned to the bottom. */
+    private fun writeLayoutDefaults(context: Context) {
+        context.getSharedPreferences(Settings.FENIX_PREFERENCES, Context.MODE_PRIVATE).edit {
+            putBoolean(context.getPreferenceKey(R.string.pref_key_toolbar_top), true)
+            putBoolean(context.getPreferenceKey(R.string.pref_key_toolbar_bottom), false)
+            putBoolean(context.getPreferenceKey(R.string.pref_key_toolbar_expanded), true)
+            putBoolean(context.getPreferenceKey(R.string.pref_key_dynamic_toolbar), false)
+            putString(context.getPreferenceKey(R.string.pref_key_toolbar_expanded_shortcut), ShortcutType.BACK.value)
+        }
+    }
+}
+
+/** What the bundled extension does on pages by itself. On until the user turns it off. */
+enum class PageHelper(internal val key: String) {
+    /** Presses the refusing button of cookie notices. */
+    COOKIES("cookies"),
+
+    /** Keeps a playing video or audio going when the app is left. */
+    BACKGROUND("background"),
+
+    /** Offers to continue a long page from where it was left. */
+    PLACE("place"),
 }

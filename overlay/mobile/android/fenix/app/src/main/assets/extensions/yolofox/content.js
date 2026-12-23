@@ -27,6 +27,9 @@
     }
     [style*="background-image"] :is(img, video, canvas) { filter: none !important; }`;
 
+  // helpers.js asks whether its own panels have to be inverted back.
+  globalThis.yoloIsDarkened = () => darkStyle.isConnected;
+
   const attach = (style) => (document.head || document.documentElement)?.append(style);
 
   function applyErased(selectors) {

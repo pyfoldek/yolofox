@@ -34,6 +34,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -111,6 +115,9 @@ internal fun YoloFoxScreen(
 
             Title(R.string.yolo_group_pages)
             Toggle(iconsR.drawable.mozac_ic_sun_24, R.string.yolo_dark_pages, R.string.yolo_dark_pages_summary, top, darkPages, onDarkPages)
+            HelperToggle(iconsR.drawable.mozac_ic_cookies_slash_24, R.string.yolo_cookies, R.string.yolo_cookies_summary, PageHelper.COOKIES)
+            HelperToggle(iconsR.drawable.mozac_ic_play_fill_24, R.string.yolo_background, R.string.yolo_background_summary, PageHelper.BACKGROUND)
+            HelperToggle(iconsR.drawable.mozac_ic_bookmark_24, R.string.yolo_place, R.string.yolo_place_summary, PageHelper.PLACE)
             Link(iconsR.drawable.mozac_ic_extension_24, R.string.yolo_ublock, blocker.summary, bottom) {
                 if (blocker == Blocker.OFFER || blocker == Blocker.FAILED) onInstallBlocker()
             }
@@ -299,6 +306,15 @@ private fun Toggle(
 ) {
     Line(icon, title, summary, shape, Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onChange)) {
         Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+@Composable
+private fun HelperToggle(@DrawableRes icon: Int, @StringRes title: Int, @StringRes summary: Int, helper: PageHelper) {
+    var on by remember { mutableStateOf(YoloFox.isOn(helper)) }
+    Toggle(icon, title, summary, middle, on) {
+        on = it
+        YoloFox.setHelper(helper, it)
     }
 }
 

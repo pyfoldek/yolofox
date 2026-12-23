@@ -332,7 +332,7 @@ index 2c1fbbe0633f6f8a90f400c7c8b8f1d5e4cf0e84..0f1c415cc851851693541a9d5ac6cff3
      LaunchedEffect(useMinimalBottomToolbarWhenEnteringText) {
          if (useMinimalBottomToolbarWhenEnteringText) {
 diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
-index dc1dd162f00a7609e026eb4f4e5d30b1feccad93..b23c6a24ddbb78796801a9686b35eaaa83c09be9 100644
+index dc1dd162f00a7609e026eb4f4e5d30b1feccad93..2d5dafbdccdf82144bd356ade605687fbe797245 100644
 --- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
 +++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/BrowserEditToolbar.kt
 @@ -77,7 +77,7 @@ fun BrowserEditToolbar(
@@ -350,8 +350,8 @@ index dc1dd162f00a7609e026eb4f4e5d30b1feccad93..b23c6a24ddbb78796801a9686b35eaaa
                      Modifier.fillMaxWidth()
 -                        .padding(all = 8.dp)
 -                        .height(48.dp)
-+                        .padding(horizontal = 8.dp, vertical = 6.dp)
-+                        .height(52.dp)
++                        .padding(horizontal = 10.dp, vertical = 8.dp)
++                        .height(60.dp)
                          .clip(shape = CircleShape)
                          .background(color = MaterialTheme.colorScheme.surfaceContainerHighest),
                  verticalAlignment = Alignment.CenterVertically,
@@ -369,27 +369,42 @@ index 796a358ebd7f2aecd432917681ae937249d4b7e0..f354254ec5e5bb13500b0892e0c3f17d
      val uiState by store.observeAsComposableState { it }
      val cfrProperties = browserToolbarCFRProperties(uiState.gravity)
 diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/NavigationBar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/NavigationBar.kt
-index 73e53821fe2cc3468d5e73b959cd66358c0d080b..c527c49680cd1ab0d85d1d5314740012b6a81a00 100644
+index 73e53821fe2cc3468d5e73b959cd66358c0d080b..af645f5e353928945f274d2e147a868b9320a408 100644
 --- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/NavigationBar.kt
 +++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/NavigationBar.kt
-@@ -4,12 +4,16 @@
+@@ -4,12 +4,19 @@
  
  package mozilla.components.compose.browser.toolbar
  
+-import androidx.compose.foundation.layout.Arrangement
 +import androidx.compose.foundation.background
- import androidx.compose.foundation.layout.Arrangement
  import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.RowScope
 +import androidx.compose.foundation.layout.fillMaxSize
  import androidx.compose.foundation.layout.fillMaxWidth
  import androidx.compose.foundation.layout.height
  import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.width
 +import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.foundation.shape.RoundedCornerShape
  import androidx.compose.material3.HorizontalDivider
 +import androidx.compose.material3.MaterialTheme
  import androidx.compose.material3.Surface
  import androidx.compose.runtime.Composable
  import androidx.compose.ui.Alignment
-@@ -48,7 +52,7 @@ import mozilla.components.ui.icons.R as iconsR
+@@ -22,8 +29,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
+ import androidx.compose.ui.unit.dp
+ import mozilla.components.browser.menu2.R as menu2R
+ import mozilla.components.compose.base.theme.AcornTheme
++import mozilla.components.compose.base.theme.YoloTheme
+ import mozilla.components.compose.base.theme.acornPrivateColorScheme
+ import mozilla.components.compose.base.theme.privateColorPalette
++import mozilla.components.compose.base.theme.yoloPress
+ import mozilla.components.compose.browser.toolbar.concept.Action
+ import mozilla.components.compose.browser.toolbar.concept.Action.ActionButton
+ import mozilla.components.compose.browser.toolbar.concept.Action.ActionButtonRes
+@@ -48,13 +57,13 @@ import mozilla.components.ui.icons.R as iconsR
  fun NavigationBar(
      actions: List<Action> = emptyList(),
      toolbarGravity: ToolbarGravity = Top,
@@ -398,36 +413,127 @@ index 73e53821fe2cc3468d5e73b959cd66358c0d080b..c527c49680cd1ab0d85d1d5314740012
      onInteraction: (BrowserToolbarEvent) -> Unit,
  ) {
      Surface {
-@@ -70,7 +74,12 @@ fun NavigationBar(
-             ActionContainer(
-                 actions = actions,
-                 onInteraction = onInteraction,
+         Box(
+             modifier =
+-                Modifier.height(if (toolbarGravity == Top) 60.dp else 48.dp)
++                Modifier.height(if (toolbarGravity == Top) 76.dp else 68.dp)
+                     .pointerInput(Unit) {
+                         awaitPointerEventScope {
+                             while (true) {
+@@ -67,12 +76,18 @@ fun NavigationBar(
+                     }
+                     .fillMaxWidth()
+         ) {
+-            ActionContainer(
+-                actions = actions,
+-                onInteraction = onInteraction,
 -                modifier = Modifier.padding(horizontal = 12.dp).fillMaxWidth().align(Alignment.Center),
+-                horizontalArrangement = Arrangement.SpaceBetween,
+-            )
++            Row(
 +                modifier =
-+                    Modifier.padding(horizontal = 12.dp, vertical = if (toolbarGravity == Top) 4.dp else 0.dp)
++                    Modifier.padding(start = 10.dp, end = 10.dp, top = if (toolbarGravity == Top) 8.dp else 0.dp, bottom = 8.dp)
 +                        .fillMaxSize()
 +                        .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
-+                        .padding(horizontal = 8.dp)
-+                        .align(Alignment.Center),
-                 horizontalArrangement = Arrangement.SpaceBetween,
-             )
++                        .padding(horizontal = 6.dp),
++                verticalAlignment = Alignment.CenterVertically,
++            ) {
++                for (action in actions) {
++                    NavigationSlot(action, onInteraction)
++                }
++            }
  
+             if (showDivider) {
+                 HorizontalDivider(
+@@ -84,6 +99,30 @@ fun NavigationBar(
+     }
+ }
+ 
++/** An equal share of the navigation bar. The "new tab" button stands out as the main one. */
++@Composable
++private fun RowScope.NavigationSlot(action: Action, onInteraction: (BrowserToolbarEvent) -> Unit) {
++    val colors = MaterialTheme.colorScheme
++    val isMain = (action as? ActionButtonRes)?.drawableResId == iconsR.drawable.mozac_ic_plus_24
++    Box(modifier = Modifier.weight(1f).yoloPress(sunk = 0.88f), contentAlignment = Alignment.Center) {
++        if (isMain) {
++            MaterialTheme(colorScheme = colors.copy(onSurface = colors.onPrimaryContainer)) {
++                Box(
++                    modifier =
++                        Modifier.width(72.dp)
++                            .height(48.dp)
++                            .background(colors.primaryContainer, RoundedCornerShape(18.dp * YoloTheme.cornerScale)),
++                    contentAlignment = Alignment.Center,
++                ) {
++                    ActionContainer(actions = listOf(action), onInteraction = onInteraction)
++                }
++            }
++        } else {
++            ActionContainer(actions = listOf(action), onInteraction = onInteraction)
++        }
++    }
++}
++
+ @PreviewLightDark
+ @Composable
+ private fun NavigationBarPreview() {
 diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt
-index ed2126284020691f8facf7f37513eb8b5d675ba8..1bcfa189a7c3754c4ece14c313e80d74da34aeea 100644
+index ed2126284020691f8facf7f37513eb8b5d675ba8..a33e69d1de84480c3374c7584734869e834b5369 100644
 --- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt
 +++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/FullDisplayToolbar.kt
-@@ -50,6 +50,10 @@ import mozilla.components.compose.browser.toolbar.utils.DisplayToolbarPreviewMod
+@@ -4,6 +4,9 @@
+ 
+ package mozilla.components.compose.browser.toolbar.ui
+ 
++import androidx.compose.animation.core.Animatable
++import androidx.compose.animation.core.animateFloatAsState
++import androidx.compose.animation.core.tween
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.Row
+@@ -15,8 +18,14 @@ import androidx.compose.material3.HorizontalDivider
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.remember
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.draw.drawBehind
++import androidx.compose.ui.geometry.Size
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.layout.layout
+ import androidx.compose.ui.platform.testTag
+@@ -29,10 +38,10 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
+ import androidx.compose.ui.unit.Constraints
+ import androidx.compose.ui.unit.dp
+ import androidx.window.core.layout.WindowSizeClass
+-import mozilla.components.compose.base.progressbar.AnimatedProgressBar
+ import mozilla.components.compose.base.theme.AcornTheme
+ import mozilla.components.compose.base.theme.acornPrivateColorScheme
+ import mozilla.components.compose.base.theme.privateColorPalette
++import mozilla.components.compose.base.theme.yoloPress
+ import mozilla.components.compose.browser.toolbar.ActionContainer
+ import mozilla.components.compose.browser.toolbar.R
+ import mozilla.components.compose.browser.toolbar.concept.Action
+@@ -49,7 +58,14 @@ import mozilla.components.compose.browser.toolbar.utils.DisplayToolbarDataProvid
+ import mozilla.components.compose.browser.toolbar.utils.DisplayToolbarPreviewModel
  
  private const val NO_TOOLBAR_PADDING_DP = 0
- private const val TOOLBAR_PADDING_DP = 8
+-private const val TOOLBAR_PADDING_DP = 8
++private const val TOOLBAR_PADDING_DP = 10
 +
-+// The pill is taller than in Firefox, the toolbar itself is not: other screens rely on its height.
-+private const val PILL_HEIGHT_DP = 52
-+private const val PILL_PADDING_DP = 6
++// Together these are composable_browser_toolbar_height in the app: other screens rely on it.
++private const val PILL_HEIGHT_DP = 60
++private const val PILL_PADDING_DP = 8
++private const val PILL_SUNK = 0.98f
++private const val LOADING_ALPHA = 0.24f
++private const val LOADING_MS = 300
  private const val LARGE_TOOLBAR_PADDING_DP = 24
  
  @Suppress("LongMethod", "LongParameterList", "CyclomaticComplexMethod", "CognitiveComplexMethod")
-@@ -66,7 +70,7 @@ internal fun FullDisplayToolbar(
+@@ -66,7 +82,7 @@ internal fun FullDisplayToolbar(
      modifier: Modifier = Modifier,
      backgroundColor: Color = MaterialTheme.colorScheme.surface,
      outlineColor: Color = DividerDefaults.color,
@@ -436,7 +542,7 @@ index ed2126284020691f8facf7f37513eb8b5d675ba8..1bcfa189a7c3754c4ece14c313e80d74
      browserActionsColor: Color? = null,
      browserActionsStartModifier: Modifier = Modifier,
      pageActionsStartModifier: Modifier = Modifier,
-@@ -98,7 +102,7 @@ internal fun FullDisplayToolbar(
+@@ -98,7 +114,7 @@ internal fun FullDisplayToolbar(
                                          true -> TOOLBAR_PADDING_DP.dp
                                          false -> NO_TOOLBAR_PADDING_DP.dp
                                      },
@@ -445,7 +551,7 @@ index ed2126284020691f8facf7f37513eb8b5d675ba8..1bcfa189a7c3754c4ece14c313e80d74
                                  end =
                                      when (browserActionsEnd.isEmpty()) {
                                          true -> TOOLBAR_PADDING_DP.dp
-@@ -106,13 +110,13 @@ internal fun FullDisplayToolbar(
+@@ -106,17 +122,17 @@ internal fun FullDisplayToolbar(
                                      },
                                  bottom =
                                      when (gravity) {
@@ -458,10 +564,92 @@ index ed2126284020691f8facf7f37513eb8b5d675ba8..1bcfa189a7c3754c4ece14c313e80d74
                                      }.dp,
                              )
 -                            .height(48.dp)
+-                            .background(
+-                                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+-                                shape = CircleShape,
+-                            )
 +                            .height(PILL_HEIGHT_DP.dp)
-                             .background(
-                                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                 shape = CircleShape,
++                            .yoloPress(PILL_SUNK)
++                            .clip(CircleShape)
++                            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
++                            .loadingFill(progressBarConfig)
+                             .padding(
+                                 start =
+                                     when (pageActionsStart.isEmpty()) {
+@@ -144,7 +160,7 @@ internal fun FullDisplayToolbar(
+ 
+                     Origin(
+                         hint = pageOrigin.hint,
+-                        modifier = Modifier.height(56.dp).weight(1f).testTag(ADDRESSBAR_URL_BOX).then(originModifier),
++                        modifier = Modifier.height(PILL_HEIGHT_DP.dp).weight(1f).testTag(ADDRESSBAR_URL_BOX).then(originModifier),
+                         url = pageOrigin.url,
+                         title = pageOrigin.title,
+                         textGravity = pageOrigin.textGravity,
+@@ -188,27 +204,32 @@ internal fun FullDisplayToolbar(
+                 )
+             }
+ 
+-            if (progressBarConfig != null) {
+-                AnimatedProgressBar(
+-                    progress = progressBarConfig.progress,
+-                    color = progressBarConfig.color,
+-                    trackColor = Color.Transparent,
+-                    modifier =
+-                        Modifier.semantics {
+-                                testTag = ADDRESSBAR_PROGRESSBAR
+-                            }
+-                            .align(
+-                                when (gravity) {
+-                                    Top -> Alignment.BottomCenter
+-                                    Bottom -> Alignment.TopCenter
+-                                }
+-                            ),
+-                )
+-            }
+         }
+     }
+ }
+ 
++/** Shows the loading progress as a tint that fills the address pill, instead of a separate bar under it. */
++@Composable
++private fun Modifier.loadingFill(config: ProgressBarConfig?): Modifier {
++    val fill = remember { Animatable(0f) }
++    val target = config?.progress
++    LaunchedEffect(target) {
++        val next = (target ?: return@LaunchedEffect) / 100f
++        if (next < fill.value) fill.snapTo(next) else fill.animateTo(next, tween(LOADING_MS))
++    }
++    val alpha by
++        animateFloatAsState(
++            targetValue = if (target != null) LOADING_ALPHA else 0f,
++            animationSpec = tween(LOADING_MS),
++            label = "loading",
++        )
++    val color = MaterialTheme.colorScheme.primary
++    return semantics { if (target != null) testTag = ADDRESSBAR_PROGRESSBAR }
++        .drawBehind {
++            if (alpha > 0f) drawRect(color, size = Size(size.width * fill.value, size.height), alpha = alpha)
++        }
++}
++
+ /**
+  * Overrides `onSurface` for [content] with [color] so browser action icons (and the tab counter) can be tinted
+  * independently of the page actions inside the address bar. A `null` [color] leaves the ambient color scheme untouched.
+diff --git a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/Origin.kt b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/Origin.kt
+index f00d412c74fa5e201b10f55585c4f5c910fd18af..9d9a77f3593c360dcf7645243d51d35b10650d93 100644
+--- a/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/Origin.kt
++++ b/mobile/android/android-components/components/compose/browser-toolbar/src/main/java/mozilla/components/compose/browser/toolbar/ui/Origin.kt
+@@ -68,8 +68,8 @@ import mozilla.components.compose.browser.toolbar.utils.truncateUrlAroundDomain
+ import mozilla.components.support.ktx.kotlin.getRegistrableDomainIndexRange
+ import mozilla.components.support.utils.ClipboardHandler
+ 
+-private const val URL_TEXT_SIZE_ALONE = 15
+-private const val URL_TEXT_SIZE_WITH_TITLE = 12
++private const val URL_TEXT_SIZE_ALONE = 17
++private const val URL_TEXT_SIZE_WITH_TITLE = 13
+ private const val FADE_LENGTH = 66
+ 
+ /**
 diff --git a/mobile/android/fenix/app/build.gradle b/mobile/android/fenix/app/build.gradle
 index 4e2a7445dcde2dce85cbcb91d6e853a90d8c6988..563b528d633ba767a8b2d7f0bf58a55947d8d376 100644
 --- a/mobile/android/fenix/app/build.gradle
@@ -575,6 +763,18 @@ index 7da500bd7b92d6074d94e83c83c6302fda8eb7c4..54edac6c44b5438a465ec8e72417c905
          supportFragmentManager.registerFragmentLifecycleCallbacks(
              StatusBarColorManager(
                  themeManager = themeManager,
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt
+index 4b87f024a84de140544ada6fad188c03b7a213b5..0abe4e10d0f8d72f4f305bb210615761e25b94d2 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/browser/TabPreview.kt
+@@ -548,7 +548,6 @@ constructor(
+ 
+         return listOf(
+                 ToolbarActionConfig(primarySlotAction) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+-                ToolbarActionConfig(ToolbarAction.Share) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+                 ToolbarActionConfig(ToolbarAction.NewTab) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+                 ToolbarActionConfig(ToolbarAction.TabCounter) {
+                     shouldUseExpandedToolbar && isTallWindow && !isWideWindow
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
 index 6d425f1a1102b41ff8edc9921ddd97b5e8a42b54..af00a59e241713275726f741d3dc116087dd9b94 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/Core.kt
@@ -707,6 +907,44 @@ index a1f49adb32871e959d1a343c79711db54045876e..988f0f04cfbca84745926e482d67b141
              ),
              MenuSectionConfiguration(
                  id = QUIT_GROUP_ID,
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserNavigationBar.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserNavigationBar.kt
+index 10396db381d67ca9668e8ced790fa4b67eb17243..23a2a583ea13b2cdc50b20bb75f61b089d062cd3 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserNavigationBar.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserNavigationBar.kt
+@@ -142,7 +142,7 @@ class BrowserNavigationBar(
+                     NavigationBar(
+                         actions = uiState.displayState.navigationActions,
+                         toolbarGravity = toolbarGravity,
+-                        showDivider = toolbarGravity == Top && !hasBottomStrip,
++                        showDivider = false,
+                         onInteraction = { toolbarStore.dispatch(it) },
+                     )
+                 }
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
+index a27e4cbf003185ee72bb93540cc79c99e78b2b70..f887c581856c1c0bbd340c48655e703c919b73b1 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
+@@ -913,7 +913,6 @@ class BrowserToolbarMiddleware(
+ 
+         return listOf(
+                 ToolbarActionConfig(primarySlotAction) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+-                ToolbarActionConfig(ToolbarAction.Share) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+                 ToolbarActionConfig(ToolbarAction.NewTab) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+                 ToolbarActionConfig(ToolbarAction.TabCounter) {
+                     shouldUseExpandedToolbar && isTallWindow && !isWideWindow
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/home/HomeSectionHeader.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/home/HomeSectionHeader.kt
+index 11a35b1d159b194d01cd83f362a4e24edf420947..49dd33233a9419991588c63f7c298dcbae162ce8 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/home/HomeSectionHeader.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/compose/home/HomeSectionHeader.kt
+@@ -60,7 +60,7 @@ fun HomeSectionHeader(
+             color = WallpaperTheme.onWallpaper,
+             overflow = TextOverflow.Ellipsis,
+             maxLines = 2,
+-            style = FirefoxTheme.typography.subtitle1,
++            style = FirefoxTheme.typography.headline6,
+         )
+ 
+         Spacer(modifier = Modifier.width(FirefoxTheme.layout.space.dynamic100))
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/historymetadata/HistoryMetadataService.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/historymetadata/HistoryMetadataService.kt
 index 08c281bd1c34cebff4b32d48a8d1946141c756c5..8b00d6a41cbd5effc4ee1d39a3f27701a7f43050 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/historymetadata/HistoryMetadataService.kt
@@ -737,6 +975,212 @@ index 08c281bd1c34cebff4b32d48a8d1946141c756c5..8b00d6a41cbd5effc4ee1d39a3f27701
          val now = currentTimeMillis()
          val lastAccess = tab.lastAccess
          if (lastAccess == 0L) {
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
+index ffb0b6965bcbccd408e3b3d32200c9b2288efaa2..40a0437fc3101edf409be9e34520687d2d9a9d54 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
+@@ -512,9 +512,6 @@ class BrowserToolbarMiddleware(
+                 HomeToolbarActionConfig(primarySlotAction) {
+                     shouldUseExpandedToolbar && isTallWindow && !isWideWindow
+                 },
+-                HomeToolbarActionConfig(HomeToolbarAction.FakeShare) {
+-                    shouldUseExpandedToolbar && isTallWindow && !isWideWindow
+-                },
+                 HomeToolbarActionConfig(HomeToolbarAction.NewTab) {
+                     shouldUseExpandedToolbar && isTallWindow && !isWideWindow
+                 },
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/HomeNavigationBar.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/HomeNavigationBar.kt
+index 43b1cb1b20f46f4604a855a3d59f8f4c39a437f3..a89a461cb27df45e782f26164eeeb74e45d28612 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/HomeNavigationBar.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/HomeNavigationBar.kt
+@@ -64,7 +64,7 @@ class HomeNavigationBar(
+                 MaterialTheme(
+                     colorScheme =
+                         if (!isPrivateMode) {
+-                            colors.copy(surface = Color.Transparent, onSurface = WallpaperTheme.onWallpaper)
++                            colors.copy(surface = Color.Transparent)
+                         } else {
+                             colors
+                         }
+@@ -72,7 +72,7 @@ class HomeNavigationBar(
+                     NavigationBar(
+                         actions = uiState.displayState.navigationActions,
+                         toolbarGravity = toolbarGravity,
+-                        showDivider = toolbarGravity == Top && !hasBottomStrip,
++                        showDivider = false,
+                         onInteraction = { toolbarStore.dispatch(it) },
+                     )
+                 }
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
+index 7382b10bd46fe3044099f89670e5596636d7e577..650343b230e52e6c468250adab33f6548ab4f5ed 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
+@@ -60,6 +60,7 @@ import mozilla.components.compose.base.button.TextButton
+ import mozilla.components.compose.base.modifier.rightClickable
+ import mozilla.components.compose.base.theme.PreviewThemeProvider
+ import mozilla.components.compose.base.theme.Theme
++import mozilla.components.compose.base.theme.yoloPress
+ import mozilla.components.feature.top.sites.TopSite
+ import mozilla.components.ui.icons.R as iconsR
+ import org.mozilla.fenix.R
+@@ -78,8 +79,8 @@ import org.mozilla.fenix.wallpapers.WallpaperState
+ const val TOP_SITES_ITEM_SIZE = 84
+ 
+ internal const val TOP_SITES_PER_ROW = 4
+-internal const val TOP_SITES_FAVICON_CARD_SIZE = 60
+-internal const val TOP_SITES_FAVICON_SIZE = 36
++internal const val TOP_SITES_FAVICON_CARD_SIZE = 72
++internal const val TOP_SITES_FAVICON_SIZE = 40
+ 
+ /**
+  * A list of top sites.
+@@ -347,7 +348,7 @@ fun TopSiteItem(
+     ) {
+         Column(
+             modifier =
+-                Modifier.combinedClickable(
++                Modifier.yoloPress(sunk = 0.9f).combinedClickable(
+                         interactionSource = remember { MutableInteractionSource() },
+                         indication = null,
+                         onClick = { onTopSiteClick(topSite) },
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt
+index a5d0312e7a24fe973cecd596e35908b9ddd927e5..8261707bb6bbaeb5e5455398ef22d1fe0e46cb9a 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt
+@@ -56,8 +56,8 @@ private const val BADGE_SIZE = 16
+ private const val PREVIEW_SITE_COUNT = 8
+ 
+ // Fixed height of a single popular site cell:
+-// Favicon card (60dp) + Spacing (static100, 8dp) + Title (2 lines, ~36dp).
+-private val POPULAR_SITES_ITEM_HEIGHT = 104.dp
++// Favicon card (72dp) + Spacing (static100, 8dp) + Title (2 lines, ~36dp).
++private val POPULAR_SITES_ITEM_HEIGHT = 116.dp
+ 
+ @Composable
+ internal fun PopularSites(
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/ui/Homepage.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/ui/Homepage.kt
+index 08025f68d0e078f584b29101ad0c3954d5c0f1c2..927557ca9400b1196d7d02165af29cc0a2fc344f 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/ui/Homepage.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/ui/Homepage.kt
+@@ -56,6 +56,7 @@ import org.mozilla.fenix.GleanMetrics.History
+ import org.mozilla.fenix.GleanMetrics.HomeBookmarks
+ import org.mozilla.fenix.GleanMetrics.RecentlyVisitedHomepage
+ import org.mozilla.fenix.R
++import org.mozilla.fenix.browser.browsingmode.BrowsingMode
+ import org.mozilla.fenix.components.appstate.AppAction
+ import org.mozilla.fenix.components.appstate.AppAction.ShortcutAction
+ import org.mozilla.fenix.components.appstate.setup.checklist.SetupChecklistState
+@@ -113,6 +114,7 @@ import org.mozilla.fenix.theme.FirefoxTheme
+ import org.mozilla.fenix.trackingprotection.TrackersBlockedCard
+ import org.mozilla.fenix.utils.isLargeScreenSize
+ import org.mozilla.fenix.wallpapers.WallpaperTheme
++import org.mozilla.fenix.yolo.YoloTiles
+ 
+ private const val POPULAR_SITES_TO_SHOW = 8
+ 
+@@ -168,7 +170,10 @@ internal fun Homepage(
+                 )
+             }
+ 
+-            HomepageHeader(
++            // Normal mode starts right with the sites: the way to private mode is one of the tiles below them.
++            if (state is HomepageState.Normal) {
++                Spacer(Modifier.height(12.dp))
++            } else HomepageHeader(
+                 browsingMode = state.browsingMode,
+                 showStoriesButton = state.headerState.showStoriesButton,
+                 showButtons = state.headerState.showButtons,
+@@ -265,6 +270,11 @@ internal fun Homepage(
+                                 )
+                             }
+ 
++                            YoloTiles(
++                                onPrivate = { interactor.onPrivateModeButtonClicked(BrowsingMode.Private) },
++                                modifier = Modifier.padding(start = horizontalMargin, end = horizontalMargin, top = 20.dp),
++                            )
++
+                             if (showPrivacyReport) {
+                                 TrackersBlockedCard(
+                                     trackersBlockedCount = trackersBlockedCount,
+@@ -442,7 +452,7 @@ internal fun TopSitesSection(
+     onTopSitesItemBound: () -> Unit,
+     onAddShortcutClicked: () -> Unit,
+ ) {
+-    if (showHeader) {
++    if (showHeader && state.showShortcutsLibraryButton) {
+         HomeSectionHeader(
+             headerText = stringResource(R.string.homepage_shortcuts_title),
+             modifier = Modifier.padding(horizontal = horizontalMargin),
+@@ -455,7 +465,7 @@ internal fun TopSitesSection(
+                 },
+         )
+ 
+-        Spacer(Modifier.height(16.dp))
++        Spacer(Modifier.height(10.dp))
+     }
+ 
+     TopSites(
+@@ -472,13 +482,13 @@ private fun RecentTabsSection(
+     recentTabs: List<RecentTab>,
+     reducedTopSpacing: Boolean = false,
+ ) {
+-    val topSpacing = if (reducedTopSpacing) 16.dp else 40.dp
++    val topSpacing = if (reducedTopSpacing) 16.dp else 24.dp
+     Spacer(modifier = Modifier.height(topSpacing))
+ 
+     Column(modifier = Modifier.padding(horizontal = horizontalMargin)) {
+         HomeSectionHeader(headerText = stringResource(R.string.recent_tabs_header_2))
+ 
+-        Spacer(Modifier.height(16.dp))
++        Spacer(Modifier.height(10.dp))
+ 
+         RecentTabs(
+             recentTabs = recentTabs,
+@@ -503,7 +513,7 @@ private fun BookmarksSection(
+         HomeBookmarks.shown.record(NoExtras())
+     }
+ 
+-    Spacer(modifier = Modifier.height(40.dp))
++    Spacer(modifier = Modifier.height(24.dp))
+ 
+     HomeSectionHeader(
+         headerText = stringResource(R.string.home_bookmarks_title),
+@@ -512,7 +522,7 @@ private fun BookmarksSection(
+         onButtonClick = interactor::onShowAllBookmarksClicked,
+     )
+ 
+-    Spacer(Modifier.height(16.dp))
++    Spacer(Modifier.height(10.dp))
+ 
+     Bookmarks(
+         bookmarks = bookmarks,
+@@ -532,7 +542,7 @@ private fun RecentlyVisitedSection(
+     recentVisits: List<RecentlyVisitedItem>,
+     interactor: RecentVisitsInteractor,
+ ) {
+-    Spacer(modifier = Modifier.height(40.dp))
++    Spacer(modifier = Modifier.height(24.dp))
+ 
+     Box(modifier = Modifier.padding(horizontal = horizontalMargin)) {
+         HomeSectionHeader(
+@@ -542,7 +552,7 @@ private fun RecentlyVisitedSection(
+         )
+     }
+ 
+-    Spacer(Modifier.height(16.dp))
++    Spacer(Modifier.height(10.dp))
+ 
+     RecentlyVisited(
+         recentVisits = recentVisits,
+@@ -634,7 +644,7 @@ private fun observePopularSites(topSites: List<TopSite>?): List<PopularSite> {
+ @Composable
+ private fun CollectionsSectionContent(content: @Composable ColumnScope.() -> Unit) {
+     Column(modifier = Modifier.padding(horizontal = horizontalMargin)) {
+-        Spacer(Modifier.height(56.dp))
++        Spacer(Modifier.height(24.dp))
+ 
+         HomeSectionHeader(headerText = stringResource(R.string.collections_header))
+ 
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/iconpicker/AppIconRepository.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/iconpicker/AppIconRepository.kt
 index 75cd46468ee4a7b2f465b1c17838951b82c68596..a18e538e3165f4884bcd57a3121ce56a0a44440d 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/iconpicker/AppIconRepository.kt
@@ -800,6 +1244,26 @@ index 8e08d2fa860f0baeed283afdc92795f786576466..1142a4c4af2ed2aba8de3466c77ed1e4
                  resources.getString(R.string.pref_key_accessibility) -> {
                      SettingsFragmentDirections.actionSettingsFragmentToAccessibilityFragment()
                  }
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/deletebrowsingdata/DeleteBrowsingDataController.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/deletebrowsingdata/DeleteBrowsingDataController.kt
+index 6ce435d5c0163de794570bed6a3256270de5f967..d36011390d5862da9d3a5a0c502ea7e27952f9d1 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/deletebrowsingdata/DeleteBrowsingDataController.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/settings/deletebrowsingdata/DeleteBrowsingDataController.kt
+@@ -24,6 +24,7 @@ import org.mozilla.fenix.components.AppStore
+ import org.mozilla.fenix.components.PermissionStorage
+ import org.mozilla.fenix.components.appstate.AppAction
+ import org.mozilla.fenix.utils.Settings
++import org.mozilla.fenix.yolo.YoloFox
+ 
+ /** A controller responsible for handling the deletion of different categories of browsing data. */
+ interface DeleteBrowsingDataController {
+@@ -134,6 +135,7 @@ class DefaultDeleteBrowsingDataController(
+ 
+     override suspend fun deleteBrowsingHistory() {
+         dataStorage.history.deleteEverything()
++        YoloFox.forgetPlaces()
+         stores.browserStore.dispatch(EngineAction.PurgeHistoryAction)
+         stores.browserStore.dispatch(RecentlyClosedAction.RemoveAllClosedTabAction)
+         withContext(coroutineContext) {
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/SharedTabItemUi.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/SharedTabItemUi.kt
 index 9842e646254221a9bbff60b87c883fc97299c541..1b146ac97295a690640031174ab9ea3d04e0d221 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/tabstray/ui/tabitems/SharedTabItemUi.kt
@@ -8172,6 +8636,26 @@ index 874b8ea86bb16a07cd59e3cbd2a3a881425a8736..7ebb8d8179c0a06e861ca07ef737ba74
  
      <!-- Private Browsing Mode Persistent Notification -->
      <color name="pbm_notification_color">@color/photonViolet70</color>
+diff --git a/mobile/android/fenix/app/src/main/res/values/dimens.xml b/mobile/android/fenix/app/src/main/res/values/dimens.xml
+index 1da1d635d69bc7c1c2fd48aeb300c5689097c8a8..3c74b2f6ff7af582c45f148d45bd1bb1a17b0a45 100644
+--- a/mobile/android/fenix/app/src/main/res/values/dimens.xml
++++ b/mobile/android/fenix/app/src/main/res/values/dimens.xml
+@@ -62,11 +62,11 @@
+     <dimen name="bottom_sheet_handle_top_margin">8dp</dimen>
+ 
+     <!-- Browser Toolbar -->
+-    <dimen name="composable_browser_toolbar_height">64dp</dimen>
+-    <dimen name="composable_browser_toolbar_height_small">56dp</dimen>
++    <dimen name="composable_browser_toolbar_height">76dp</dimen>
++    <dimen name="composable_browser_toolbar_height_small">68dp</dimen>
+     <dimen name="browser_toolbar_height">56dp</dimen>
+-    <dimen name="browser_navbar_height">60dp</dimen>
+-    <dimen name="browser_navbar_height_small">48dp</dimen>
++    <dimen name="browser_navbar_height">76dp</dimen>
++    <dimen name="browser_navbar_height_small">68dp</dimen>
+     <dimen name="tab_strip_height">56dp</dimen>
+     <dimen name="browser_microsurvey_height">131dp</dimen>
+     <dimen name="tab_groups_strip_height">48dp</dimen>
 diff --git a/mobile/android/fenix/app/src/main/res/values/styles.xml b/mobile/android/fenix/app/src/main/res/values/styles.xml
 index 974797104becfe180ebe871a360a2ff6d3dd45d8..e43d6b86d35af61d39e8819caaa68cfec7871061 100644
 --- a/mobile/android/fenix/app/src/main/res/values/styles.xml

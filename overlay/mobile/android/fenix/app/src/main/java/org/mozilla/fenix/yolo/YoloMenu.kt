@@ -31,6 +31,7 @@ enum class YoloMenuEntry(internal val title: Int, internal val icon: Int) : Menu
     BURN(R.string.yolo_menu_burn, R.drawable.yolo_ic_fire_24),
     ERASE(R.string.yolo_menu_erase, R.drawable.yolo_ic_eraser_24),
     DARK(R.string.yolo_menu_dark, iconsR.drawable.mozac_ic_night_mode_24),
+    SPEED(R.string.yolo_menu_speed, iconsR.drawable.mozac_ic_playback_speed_1_5x_24),
     LOOK(R.string.yolo_menu_look, iconsR.drawable.mozac_ic_themes_24),
 }
 
@@ -65,6 +66,10 @@ class YoloMenuItemProvider(
             YoloMenuEntry.DARK -> {
                 menu.dismiss()
                 YoloFox.toggleDarkSite()
+            }
+            YoloMenuEntry.SPEED -> {
+                menu.dismiss()
+                YoloFox.showSpeed()
             }
             YoloMenuEntry.LOOK -> menu.navigate(NavGraphDirections.actionGlobalYoloFoxFragment())
         }

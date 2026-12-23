@@ -43,5 +43,19 @@
     <string name="yolo_ublock_wait">Устанавливаю…</string>
     <string name="yolo_ublock_done">Установлен</string>
     <string name="yolo_ublock_failed">Не установился. Нажмите, чтобы повторить</string>
-    <string name="yolo_menu_hint">«Сжечь сайт», «Ластик» и «Тёмный сайт» — в меню открытой страницы</string>
+    <string name="yolo_menu_hint">«Сжечь сайт», «Ластик», «Тёмный сайт» и «Скорость видео» — в меню открытой страницы</string>
+    <string name="yolo_menu_speed">Скорость видео</string>
+    <string name="yolo_cookies">Без окон про куки</string>
+    <string name="yolo_cookies_summary">Сам нажимает «Отклонить» в известных окнах и никогда — «Принять»</string>
+    <string name="yolo_background">Видео в фоне</string>
+    <string name="yolo_background_summary">Видео и музыка играют, когда вы вышли из приложения</string>
+    <string name="yolo_place">Место чтения</string>
+    <string name="yolo_place_summary">Длинные страницы предложат продолжить с того же места</string>
+    <string name="yolo_tile_private">Приватная</string>
+    <string name="yolo_tile_private_state">Открыть</string>
+    <string name="yolo_tile_ghost">Призрак</string>
+    <string name="yolo_tile_dark">Тёмные сайты</string>
+    <string name="yolo_tile_cookies">Без куки-окон</string>
+    <string name="yolo_on">Включено</string>
+    <string name="yolo_off">Выключено</string>
 </resources>

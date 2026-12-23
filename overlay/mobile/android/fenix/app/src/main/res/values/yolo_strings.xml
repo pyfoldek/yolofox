@@ -45,5 +45,19 @@
     <string name="yolo_ublock_wait">Installing…</string>
     <string name="yolo_ublock_done">Installed</string>
     <string name="yolo_ublock_failed">Could not install. Tap to try again</string>
-    <string name="yolo_menu_hint">Burn site, Eraser and Dark page are in the menu of an open page</string>
+    <string name="yolo_menu_hint">Burn site, Eraser, Dark page and Video speed are in the menu of an open page</string>
+    <string name="yolo_menu_speed">Video speed</string>
+    <string name="yolo_cookies">No cookie notices</string>
+    <string name="yolo_cookies_summary">Presses “Reject” on known notices for you, never “Accept”</string>
+    <string name="yolo_background">Play in the background</string>
+    <string name="yolo_background_summary">Video and music go on when you leave the app</string>
+    <string name="yolo_place">Reading position</string>
+    <string name="yolo_place_summary">Long pages offer to continue from where you stopped</string>
+    <string name="yolo_tile_private">Private tab</string>
+    <string name="yolo_tile_private_state">Open</string>
+    <string name="yolo_tile_ghost">Ghost</string>
+    <string name="yolo_tile_dark">Dark pages</string>
+    <string name="yolo_tile_cookies">No cookie pop-ups</string>
+    <string name="yolo_on">On</string>
+    <string name="yolo_off">Off</string>
 </resources>
