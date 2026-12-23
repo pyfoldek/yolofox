@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<resources>
+    <string name="yolo_menu_burn">Сжечь сайт</string>
+    <string name="yolo_menu_erase">Ластик</string>
+    <string name="yolo_menu_dark">Тёмный сайт</string>
+    <string name="yolo_menu_look">YoloFox</string>
+    <string name="yolo_settings_summary">Оформление, режим призрака и инструменты</string>
+    <string name="yolo_burn_title">Сжечь %1$s?</string>
+    <string name="yolo_burn_message">Вкладки сайта закроются, а его куки, данные, кеш, разрешения и история на этом устройстве удалятся. Из аккаунта на сайте вас выкинет. Отменить нельзя.</string>
+    <string name="yolo_burn_confirm">Сжечь</string>
+    <string name="yolo_burn_done">%1$s забыт</string>
+    <string name="yolo_burn_failed">Не все данные %1$s удалось удалить</string>
+    <string name="yolo_tagline">Firefox, пересобранный под вас</string>
+    <string name="yolo_back">Назад</string>
+    <string name="yolo_group_look">Оформление</string>
+    <string name="yolo_accent">Акцентный цвет</string>
+    <string name="yolo_accent_summary">От него зависят все цвета приложения</string>
+    <string name="yolo_corners">Скругления</string>
+    <string name="yolo_density">Плотность строк</string>
+    <string name="yolo_density_0">Плотно</string>
+    <string name="yolo_density_1">Обычно</string>
+    <string name="yolo_density_2">Просторно</string>
+    <string name="yolo_amoled">Чёрный фон</string>
+    <string name="yolo_amoled_summary">Для OLED-экранов, в тёмной теме</string>
+    <string name="yolo_more_look">Тема, панель и жесты</string>
+    <string name="yolo_group_privacy">Приватность</string>
+    <string name="yolo_ghost">Режим призрака</string>
+    <string name="yolo_ghost_summary">Без истории, а сайты не могут запросить геолокацию, камеру, микрофон и уведомления</string>
+    <string name="yolo_tracking">Защита от слежки</string>
+    <string name="yolo_tracking_summary">Строгая по умолчанию</string>
+    <string name="yolo_dns">Шифрованный DNS</string>
+    <string name="yolo_dns_summary">Выберите, кто видит адреса сайтов</string>
+    <string name="yolo_quit">Очистка при выходе</string>
+    <string name="yolo_quit_summary">Удалять выбранные данные каждый раз</string>
+    <string name="yolo_group_pages">Страницы</string>
+    <string name="yolo_dark_pages">Тёмные страницы везде</string>
+    <string name="yolo_dark_pages_summary">Светлые сайты темнеют, тёмные не меняются</string>
+    <string name="yolo_ublock">uBlock Origin</string>
+    <string name="yolo_ublock_install">Блокирует рекламу. Нажмите, чтобы установить из каталога Mozilla</string>
+    <string name="yolo_ublock_wait">Устанавливаю…</string>
+    <string name="yolo_ublock_done">Установлен</string>
+    <string name="yolo_ublock_failed">Не установился. Нажмите, чтобы повторить</string>
+    <string name="yolo_menu_hint">«Сжечь сайт», «Ластик» и «Тёмный сайт» — в меню открытой страницы</string>
+</resources>

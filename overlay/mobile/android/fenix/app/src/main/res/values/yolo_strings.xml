@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<resources>
+    <string name="pref_key_yolofox" translatable="false">pref_key_yolofox</string>
+    <string name="yolo_name" translatable="false">YoloFox</string>
+    <string name="yolo_menu_burn">Burn site</string>
+    <string name="yolo_menu_erase">Eraser</string>
+    <string name="yolo_menu_dark">Dark page</string>
+    <string name="yolo_menu_look">YoloFox</string>
+    <string name="yolo_settings_summary">Look, ghost mode and page tools</string>
+    <string name="yolo_burn_title">Burn %1$s?</string>
+    <string name="yolo_burn_message">Its tabs will close, and its cookies, storage, cache, permissions and history on this device will be deleted. You will be signed out of the site. This cannot be undone.</string>
+    <string name="yolo_burn_confirm">Burn</string>
+    <string name="yolo_burn_done">%1$s is forgotten</string>
+    <string name="yolo_burn_failed">Some data of %1$s could not be deleted</string>
+    <string name="yolo_tagline">Firefox, rebuilt for you</string>
+    <string name="yolo_back">Back</string>
+    <string name="yolo_group_look">Look</string>
+    <string name="yolo_accent">Accent colour</string>
+    <string name="yolo_accent_summary">Every colour in the app follows it</string>
+    <string name="yolo_corners">Corners</string>
+    <string name="yolo_density">Row spacing</string>
+    <string name="yolo_density_0">Dense</string>
+    <string name="yolo_density_1">Normal</string>
+    <string name="yolo_density_2">Roomy</string>
+    <string name="yolo_amoled">Black background</string>
+    <string name="yolo_amoled_summary">For OLED screens, in the dark theme</string>
+    <string name="yolo_more_look">Theme, toolbar and gestures</string>
+    <string name="yolo_group_privacy">Privacy</string>
+    <string name="yolo_ghost">Ghost mode</string>
+    <string name="yolo_ghost_summary">No history, and sites cannot ask for location, camera, microphone or notifications</string>
+    <string name="yolo_tracking">Tracking protection</string>
+    <string name="yolo_tracking_summary">Strict by default</string>
+    <string name="yolo_dns">Encrypted DNS</string>
+    <string name="yolo_dns_summary">Choose who sees which sites you open</string>
+    <string name="yolo_quit">Clear on quit</string>
+    <string name="yolo_quit_summary">Delete chosen data every time</string>
+    <string name="yolo_group_pages">Pages</string>
+    <string name="yolo_dark_pages">Dark pages everywhere</string>
+    <string name="yolo_dark_pages_summary">Light sites turn dark, dark ones stay as they are</string>
+    <string name="yolo_ublock">uBlock Origin</string>
+    <string name="yolo_ublock_install">Blocks ads. Tap to install from Mozilla add-ons</string>
+    <string name="yolo_ublock_wait">Installing…</string>
+    <string name="yolo_ublock_done">Installed</string>
+    <string name="yolo_ublock_failed">Could not install. Tap to try again</string>
+    <string name="yolo_menu_hint">Burn site, Eraser and Dark page are in the menu of an open page</string>
+</resources>
