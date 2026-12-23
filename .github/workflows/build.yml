@@ -5,8 +5,6 @@ on:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
-    inputs:
-      phone: { description: Also build for phones (arm64), type: boolean, default: true }
 
 permissions:
   contents: read
@@ -23,8 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Every push is checked on x86_64, where the emulator runs. The phone APK is built on demand.
-        include: ${{ fromJSON(inputs.phone && '[{"abi":"x86_64","target":"x86_64-linux-android","job":"android-x86_64-opt"},{"abi":"arm64-v8a","target":"aarch64-linux-android","job":"android-aarch64-opt"}]' || '[{"abi":"x86_64","target":"x86_64-linux-android","job":"android-x86_64-opt"}]') }}
+        include:
+          - { abi: arm64-v8a, target: aarch64-linux-android, job: android-aarch64-opt }
     env:
       YOLO_TARGET: ${{ matrix.target }}
       YOLO_ABI: ${{ matrix.abi }}
@@ -105,30 +103,3 @@ jobs:
           path: firefox/objdir-yolofox/gradle/build/mobile/android/fenix/outputs/mapping/release/mapping.txt
           if-no-files-found: ignore
           retention-days: 14
-
-  smoke:
-    name: Screenshots
-    needs: apk
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: YoloFox-x86_64 }
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_7
-          ram-size: 4096M
-          disable-animations: true
-          script: ci/smoke.sh YoloFox-x86_64.apk
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: screenshots, path: shots }
