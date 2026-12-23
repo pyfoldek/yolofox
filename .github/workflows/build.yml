@@ -58,10 +58,17 @@ jobs:
           path: ~/.gradle/caches/modules-2
           key: gradle-${{ hashFiles('yolofox/upstream.env') }}
 
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: compiled-${{ github.run_id }}
+          restore-keys: compiled-
+
       - name: Limit memory
         run: |
           mkdir -p ~/.gradle
           cat >> ~/.gradle/gradle.properties <<'P'
+          org.gradle.caching=true
           org.gradle.workers.max=2
           org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC -XX:ReservedCodeCacheSize=512m
           kotlin.compiler.execution.strategy=in-process
@@ -74,6 +81,12 @@ jobs:
       - name: Build the app
         working-directory: firefox
         run: ./mach --no-interactive gradle fenix:assembleRelease -PversionName="$(cat mobile/android/version.txt)-yolo.${{ github.run_number }}"
+
+      - uses: actions/cache/save@v4
+        if: ${{ !cancelled() }}
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: compiled-${{ github.run_id }}
 
       - name: Sign
         env:

@@ -41,7 +41,7 @@ class YoloFoxFragment : Fragment(), SystemInsetsPaddedFragment {
             var darkPages by remember { mutableStateOf(YoloFox.darkPages) }
             var black by remember { mutableStateOf(components.settings.shouldUseOledTheme) }
             var blocker by remember {
-                mutableStateOf(if (UBLOCK_ID in WebExtensionSupport.installedExtensions) Blocker.DONE else Blocker.OFFER)
+                mutableStateOf(if (WebExtensionSupport.installedExtensions.containsKey(UBLOCK_ID)) Blocker.DONE else Blocker.OFFER)
             }
             BackHandler { leave() }
             FirefoxTheme {
