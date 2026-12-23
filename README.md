@@ -9,7 +9,9 @@ A full Firefox for Android fork with a big, dense, rounded Material 3 interface 
 **Look**
 - One accent colour drives every colour in the app; 12 presets, changed without a rebuild.
 - Corner size and row spacing sliders, black theme for OLED screens.
-- Taller pill address bar, card settings with tonal icon tiles, own logo and font.
+- Large address bar pinned to the top, four large buttons pinned to the bottom; loading fills the bar itself.
+- Home screen with big site tiles and Yologram-style switches; everything springs under the finger.
+- Card settings with tonal icon tiles, own logo and font.
 
 **Privacy, on from the first launch**
 - Strict tracking protection, HTTPS-only in every tab, Global Privacy Control.
@@ -21,6 +23,9 @@ A full Firefox for Android fork with a big, dense, rounded Material 3 interface 
 - *Burn site*: closes a site's tabs and deletes its cookies, storage, cache, permissions and history.
 - *Eraser*: tap anything on a page to hide it for good.
 - *Dark page*: darkens one site or all light sites.
+- *No cookie notices*: presses "Reject" on known notices, never "Accept".
+- *Play in the background* and *Video speed* (0.5× to 3×).
+- *Reading position*: long pages offer to continue where you stopped; only hashes of addresses are kept.
 - *uBlock Origin* installs with one tap from Mozilla add-ons.
 
 ## What still talks to Mozilla

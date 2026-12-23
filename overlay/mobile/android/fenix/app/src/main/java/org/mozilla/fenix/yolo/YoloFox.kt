@@ -15,6 +15,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import mozilla.components.compose.base.theme.YoloTheme
 import mozilla.components.concept.engine.Engine
+import mozilla.components.concept.engine.webextension.MessageHandler
+import mozilla.components.concept.engine.webextension.Port
 import mozilla.components.support.ktx.kotlin.tryGetHostFromUrl
 import mozilla.components.support.webextensions.BuiltInWebExtensionController
 import org.json.JSONObject
@@ -62,7 +64,18 @@ object YoloFox {
     }
 
     /** Installs the bundled extension that erases page elements and darkens pages. */
-    fun installPageTools(engine: Engine) = pageTools.install(engine)
+    fun installPageTools(engine: Engine) {
+        // The extension connects a moment after the start: tell it what was switched before that.
+        pageTools.registerBackgroundMessageHandler(
+            object : MessageHandler {
+                override fun onPortConnected(port: Port) {
+                    PageHelper.entries.forEach { port.postMessage(flag(it)) }
+                    port.postMessage(newCommand("darkAll").put("on", darkPages))
+                }
+            }
+        )
+        pageTools.install(engine)
+    }
 
     fun setGhost(context: Context, enabled: Boolean) {
         ghost = enabled
@@ -79,11 +92,12 @@ object YoloFox {
     }
 
     /** Reading positions are a kind of history, so ghost mode does not keep them. */
-    private fun tell(helper: PageHelper) =
-        send("flag") {
-            put("key", helper.key)
-            put("on", isOn(helper) && !(helper == PageHelper.PLACE && ghost))
-        }
+    private fun flag(helper: PageHelper): JSONObject =
+        newCommand("flag")
+            .put("key", helper.key)
+            .put("on", isOn(helper) && !(helper == PageHelper.PLACE && ghost))
+
+    private fun tell(helper: PageHelper) = pageTools.sendBackgroundMessage(flag(helper))
 
     /** Deletes the reading positions of all pages; goes together with deleting the history. */
     fun forgetPlaces() = send("forgetPlaces")
@@ -145,7 +159,9 @@ object YoloFox {
     }
 
     private fun send(command: String, fill: JSONObject.() -> Unit = {}) =
-        pageTools.sendBackgroundMessage(JSONObject().put("cmd", command).apply(fill))
+        pageTools.sendBackgroundMessage(newCommand(command).apply(fill))
+
+    private fun newCommand(name: String): JSONObject = JSONObject().put("cmd", name)
 
     /** Repaints XML screens with the current accent. Needs Android 11; older versions keep the default accent. */
     fun paint(activity: Activity, @StyleRes theme: Int) {

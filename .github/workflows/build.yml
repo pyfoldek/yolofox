@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: build-${{ github.ref }}
@@ -117,7 +116,3 @@ jobs:
           path: firefox/objdir-yolofox/gradle/build/mobile/android/fenix/outputs/mapping/release/mapping.txt
           if-no-files-found: ignore
           retention-days: 14
-
-  walk:
-    needs: apk
-    uses: ./.github/workflows/walk.yml

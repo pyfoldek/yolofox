@@ -824,6 +824,22 @@ index 5471919b55a25c1772cfb7f06858145d1158fcb4..442273bbf099abe0a9606f78e165e5aa
              FenixMenuItem.NewTab ->
                  NewTabMenuItemProvider(
                      target = target,
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
+index 834af41743d9cf55ee2c0cf7c1c83e8b5ac32184..c6fc69ada83dd2aefdcc3713111903b687d5ed9f 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/compose/MenuItem.kt
+@@ -57,9 +57,9 @@ import org.mozilla.fenix.compose.list.TextListItem
+ import org.mozilla.fenix.theme.FirefoxTheme
+ import org.mozilla.fenix.utils.DURATION_MS_MAIN_MENU_ITEM
+ 
+-private val MENU_ITEM_HEIGHT_WITHOUT_DESC = 52.dp
++private val MENU_ITEM_HEIGHT_WITHOUT_DESC = 60.dp
+ 
+-private val MENU_ITEM_HEIGHT_WITH_DESC = 56.dp
++private val MENU_ITEM_HEIGHT_WITH_DESC = 64.dp
+ 
+ /**
+  * An [IconListItem] wrapper for menu items in a [MenuGroup] with an optional icon at the end.
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/configuration/BrowserMenuConfiguration.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/configuration/BrowserMenuConfiguration.kt
 index bc96f73c77df7671885506f5abd5bde8276002ca..3663d939fc05c33ed2674b75fb42cbe73c95ebb1 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/menu/configuration/BrowserMenuConfiguration.kt
@@ -975,6 +991,49 @@ index 08c281bd1c34cebff4b32d48a8d1946141c756c5..8b00d6a41cbd5effc4ee1d39a3f27701
          val now = currentTimeMillis()
          val lastAccess = tab.lastAccess
          if (lastAccess == 0L) {
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/recenttabs/view/RecentTabs.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/recenttabs/view/RecentTabs.kt
+index 425e957b14b805781e424f87911f6cd02b595a40..d94302fe9bd08dfd9a3b8fb4eb483d666142f7f9 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/recenttabs/view/RecentTabs.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/recenttabs/view/RecentTabs.kt
+@@ -133,16 +133,16 @@ private fun RecentTabItem(
+                     onLongClick = { isMenuExpanded = true },
+                 ),
+         backgroundColor = backgroundColor,
+-        shape = MaterialTheme.shapes.small,
++        shape = MaterialTheme.shapes.large,
+         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+         border = null,
+     ) {
+         Row(
+             modifier =
+                 Modifier.padding(
+-                    start = FirefoxTheme.layout.space.static50,
+-                    top = FirefoxTheme.layout.space.static50,
+-                    bottom = FirefoxTheme.layout.space.static50,
++                    start = FirefoxTheme.layout.space.static100,
++                    top = FirefoxTheme.layout.space.static100,
++                    bottom = FirefoxTheme.layout.space.static100,
+                     end = FirefoxTheme.layout.space.static100,
+                 ),
+             verticalAlignment = Alignment.CenterVertically,
+@@ -168,7 +168,7 @@ private fun RecentTabItem(
+                             testTag = "recent.tab.title"
+                         },
+                     color = MaterialTheme.colorScheme.onSurface,
+-                    fontSize = 14.sp,
++                    fontSize = 16.sp,
+                     maxLines = 2,
+                     overflow = TextOverflow.Ellipsis,
+                 )
+@@ -191,7 +191,7 @@ private fun RecentTabItem(
+                                 testTag = "recent.tab.url"
+                             },
+                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+-                        fontSize = 12.sp,
++                        fontSize = 13.sp,
+                         overflow = TextOverflow.Ellipsis,
+                         maxLines = 1,
+                     )
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
 index ffb0b6965bcbccd408e3b3d32200c9b2288efaa2..40a0437fc3101edf409be9e34520687d2d9a9d54 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/toolbar/BrowserToolbarMiddleware.kt
@@ -1012,7 +1071,7 @@ index 43b1cb1b20f46f4604a855a3d59f8f4c39a437f3..a89a461cb27df45e782f26164eeeb74e
                      )
                  }
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
-index 7382b10bd46fe3044099f89670e5596636d7e577..650343b230e52e6c468250adab33f6548ab4f5ed 100644
+index 7382b10bd46fe3044099f89670e5596636d7e577..105a23fe28536cbcd4657d7a4cbf9e8b2227298e 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
 +++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/TopSites.kt
 @@ -60,6 +60,7 @@ import mozilla.components.compose.base.button.TextButton
@@ -1043,6 +1102,52 @@ index 7382b10bd46fe3044099f89670e5596636d7e577..650343b230e52e6c468250adab33f654
                          interactionSource = remember { MutableInteractionSource() },
                          indication = null,
                          onClick = { onTopSiteClick(topSite) },
+@@ -491,9 +492,9 @@ private fun TopSiteFaviconCard(
+                     testTag = TOP_SITE_CARD_FAVICON
+                 }
+                 .size(faviconCardSize),
+-        shape = CircleShape,
++        shape = MaterialTheme.shapes.large,
+         colors = CardDefaults.cardColors(containerColor = backgroundColor),
+-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
++        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+     ) {
+         Box(
+             modifier = Modifier.fillMaxSize(),
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt
+index d30c78a2a9dd033624f1c5dee847cf9bf6906848..d92182a472153a983aaeaef10809b6ed3a13ed6a 100644
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/AddShortcutItem.kt
+@@ -4,6 +4,8 @@
+ 
+ package org.mozilla.fenix.home.topsites.ui
+ 
++import androidx.compose.material3.MaterialTheme
++import mozilla.components.compose.base.theme.yoloPress
+ import androidx.compose.foundation.clickable
+ import androidx.compose.foundation.interaction.MutableInteractionSource
+ import androidx.compose.foundation.layout.Arrangement
+@@ -58,7 +60,7 @@ internal fun AddShortcutItem(
+     ) {
+         Column(
+             modifier =
+-                Modifier.clickable(
++                Modifier.yoloPress(sunk = 0.9f).clickable(
+                         interactionSource = remember { MutableInteractionSource() },
+                         indication = null, // Prevents onClick press/ripple animation
+                         role = Role.Button,
+@@ -71,9 +73,9 @@ internal fun AddShortcutItem(
+ 
+             Card(
+                 modifier = Modifier.size(itemLayout.faviconCardSize),
+-                shape = CircleShape,
++                shape = MaterialTheme.shapes.large,
+                 colors = CardDefaults.cardColors(containerColor = topSiteColors.faviconCardBackgroundColor),
+-                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
++                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+             ) {
+                 Box(
+                     modifier = Modifier.fillMaxSize(),
 diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt
 index a5d0312e7a24fe973cecd596e35908b9ddd927e5..8261707bb6bbaeb5e5455398ef22d1fe0e46cb9a 100644
 --- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/home/topsites/ui/PopularSites.kt

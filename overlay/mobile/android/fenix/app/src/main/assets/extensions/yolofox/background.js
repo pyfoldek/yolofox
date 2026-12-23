@@ -94,6 +94,10 @@ port.onMessage.addListener(async (message) => {
       await browser.storage.local.remove("places");
       break;
     case "darkAll":
+      // Sent on every start as well: only a real change resets the choices made for single sites.
+      if (state.darkAll === message.on) {
+        break;
+      }
       await browser.storage.local.set({ darkAll: message.on, dark: {} });
       tellAll({ cmd: "refresh" });
       break;

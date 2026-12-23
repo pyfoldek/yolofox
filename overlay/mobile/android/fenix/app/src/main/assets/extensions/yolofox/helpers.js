@@ -188,9 +188,11 @@
         waiting = setTimeout(() => {
           if (flags.place && isLong()) {
             const read = (scrollY + innerHeight) / pageHeight();
-            // The start and the end of a page are not worth coming back to.
-            const ratio = scrollY > innerHeight && read < 0.95 ? scrollY / pageHeight() : 0;
-            browser.runtime.sendMessage({ cmd: "savePlace", url: url(), ratio }).catch(() => {});
+            // The first screen keeps the old place, the end of the page forgets it.
+            if (scrollY > innerHeight) {
+              const ratio = read < 0.95 ? scrollY / pageHeight() : 0;
+              browser.runtime.sendMessage({ cmd: "savePlace", url: url(), ratio }).catch(() => {});
+            }
           }
         }, 1000);
       },
