@@ -27,16 +27,15 @@ import org.mozilla.fenix.theme.FirefoxTheme
 /** The YoloFox screen: look, privacy and page tools in one place. */
 class YoloFoxFragment : Fragment(), SystemInsetsPaddedFragment {
 
-    private val lookOnOpen by lazy { look() }
+    private val lookOnOpen = look()
 
     override fun onResume() {
         super.onResume()
         hideToolbar()
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        lookOnOpen
-        return content {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
+        content {
             val components = requireComponents
             var ghost by remember { mutableStateOf(YoloFox.ghost) }
             var darkPages by remember { mutableStateOf(YoloFox.darkPages) }
@@ -77,7 +76,6 @@ class YoloFoxFragment : Fragment(), SystemInsetsPaddedFragment {
                 )
             }
         }
-    }
 
     private fun look() = Triple(YoloTheme.seed, YoloTheme.cornerScale, YoloTheme.density)
 

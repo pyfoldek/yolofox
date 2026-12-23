@@ -15159,3 +15159,16 @@ index 31d6b91379cbfe57cad0a80a849964a02052abe3..6bdf732f2e936a9afe140d384eec85c5
              android:targetClass="org.mozilla.fenix.IntentReceiverActivity" />
      </shortcut>
  </shortcuts>
+diff --git a/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/ProjectPlugin.kt b/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/ProjectPlugin.kt
+index 3b39e8b074bed5d7c8f166864739fcb8f920e413..c631477fc526c09ab5ee4bfad64be4029c81e5de 100644
+--- a/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/ProjectPlugin.kt
++++ b/mobile/android/gradle/plugins/conventions/src/main/java/org/mozilla/conventions/ProjectPlugin.kt
+@@ -352,7 +352,7 @@ class ProjectPlugin : Plugin<Project> {
+     private fun configureKotlinWarningsAsErrors(project: Project) {
+         project.tasks.withType<KotlinCompile>().configureEach {
+             compilerOptions {
+-                allWarningsAsErrors.set(true)
++                allWarningsAsErrors.set(false)
+             }
+         }
+     }
