@@ -21,6 +21,9 @@
     <string name="yolo_accent">Accent colour</string>
     <string name="yolo_accent_summary">Every colour in the app follows it</string>
     <string name="yolo_corners">Corners</string>
+    <string name="yolo_design">Design</string>
+    <string name="yolo_design_new">New</string>
+    <string name="yolo_design_material">Material</string>
     <string name="yolo_density">Row spacing</string>
     <string name="yolo_density_0">Dense</string>
     <string name="yolo_density_1">Normal</string>

@@ -54,7 +54,7 @@ object YoloCards : FragmentManager.FragmentLifecycleCallbacks() {
                 val paints = intArrayOf(materialR.attr.colorPrimaryContainer, materialR.attr.colorTertiaryContainer, materialR.attr.colorSecondaryContainer)
                 val position = (row.parent as? RecyclerView)?.getChildAdapterPosition(row) ?: 0
                 setColor(row.context.getColorFromAttr(paints[position.coerceAtLeast(0) % paints.size]))
-                setStroke(row.dp(LINE_DP).toInt(), row.context.getColorFromAttr(materialR.attr.colorOnSurface))
+                if (!YoloTheme.material) setStroke(row.dp(LINE_DP).toInt(), row.context.getColorFromAttr(materialR.attr.colorOnSurface))
             }
         val inset = row.dp(TILE_INSET_DP).toInt()
         icon.setPadding(inset, inset, inset, inset)
@@ -73,7 +73,7 @@ object YoloCards : FragmentManager.FragmentLifecycleCallbacks() {
                 color = list.context.getColorFromAttr(materialR.attr.colorOnSurface)
             }
         private val outer = list.dp(OUTER_DP) * YoloTheme.cornerScale
-        private val inner = list.dp(INNER_DP) * YoloTheme.cornerScale
+        private val inner = list.dp(if (YoloTheme.material) MATERIAL_INNER_DP else INNER_DP) * YoloTheme.cornerScale
         private val gap = list.dp(GAP_DP).toInt()
         private val extra = list.dp(YoloTheme.density * DENSITY_STEP_DP).toInt()
         private val path = Path()
@@ -92,9 +92,12 @@ object YoloCards : FragmentManager.FragmentLifecycleCallbacks() {
                 val bottom = if (parent.isRow(position + 1)) inner else outer
                 box.set(child.left.toFloat(), child.top.toFloat(), child.right.toFloat(), child.bottom.toFloat())
                 // rows of one card share the line between them
-                box.bottom += extra + if (parent.isRow(position + 1)) gap + line.strokeWidth / 2 else 0f
-                box.inset(line.strokeWidth / 2, line.strokeWidth / 2)
-                if (parent.isRow(position - 1)) box.top -= line.strokeWidth / 2
+                box.bottom += extra
+                if (!YoloTheme.material) {
+                    if (parent.isRow(position + 1)) box.bottom += gap + line.strokeWidth / 2
+                    box.inset(line.strokeWidth / 2, line.strokeWidth / 2)
+                    if (parent.isRow(position - 1)) box.top -= line.strokeWidth / 2
+                }
                 path.rewind()
                 path.addRoundRect(
                     box,
@@ -106,7 +109,7 @@ object YoloCards : FragmentManager.FragmentLifecycleCallbacks() {
                 canvas.withSave {
                     translate(child.translationX, child.translationY)
                     drawPath(path, paint)
-                    drawPath(path, line)
+                    if (!YoloTheme.material) drawPath(path, line)
                 }
             }
         }
@@ -124,6 +127,7 @@ object YoloCards : FragmentManager.FragmentLifecycleCallbacks() {
     private const val BOTTOM_DP = 24f
     private const val OUTER_DP = 24f
     private const val INNER_DP = 0f
+    private const val MATERIAL_INNER_DP = 6f
     private const val LINE_DP = 2f
     private const val GAP_DP = 2f
     private const val DENSITY_STEP_DP = 4f

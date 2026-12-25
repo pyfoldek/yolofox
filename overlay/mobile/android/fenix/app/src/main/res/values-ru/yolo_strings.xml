@@ -19,6 +19,9 @@
     <string name="yolo_accent">Акцентный цвет</string>
     <string name="yolo_accent_summary">От него зависят все цвета приложения</string>
     <string name="yolo_corners">Скругления</string>
+    <string name="yolo_design">Дизайн</string>
+    <string name="yolo_design_new">Новый</string>
+    <string name="yolo_design_material">Material</string>
     <string name="yolo_density">Плотность строк</string>
     <string name="yolo_density_0">Плотно</string>
     <string name="yolo_density_1">Обычно</string>

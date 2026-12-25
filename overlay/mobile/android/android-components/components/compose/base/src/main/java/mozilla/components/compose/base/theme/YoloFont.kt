@@ -34,12 +34,12 @@ val YoloWideFamily =
         )
     )
 
-private fun TextStyle.wide() = copy(fontFamily = YoloWideFamily, fontWeight = FontWeight.Bold, fontSize = fontSize * 0.86f)
+private fun TextStyle.wide() = if (YoloTheme.material) copy(fontFamily = YoloFontFamily, fontWeight = FontWeight.Bold) else copy(fontFamily = YoloWideFamily, fontWeight = FontWeight.Bold, fontSize = fontSize * 0.86f)
 
 private fun TextStyle.yolo() = copy(fontFamily = YoloFontFamily)
 
-internal val yoloTypography =
-    Typography().run {
+internal val yoloTypography
+    get() = Typography().run {
         copy(
             displayLarge = displayLarge.wide(),
             displayMedium = displayMedium.wide(),

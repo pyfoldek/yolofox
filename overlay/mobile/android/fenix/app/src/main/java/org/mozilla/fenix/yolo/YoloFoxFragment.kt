@@ -77,7 +77,7 @@ class YoloFoxFragment : Fragment(), SystemInsetsPaddedFragment {
             }
         }
 
-    private fun look() = Triple(YoloTheme.seed, YoloTheme.cornerScale, YoloTheme.density)
+    private fun look() = listOf(YoloTheme.seed, YoloTheme.cornerScale, YoloTheme.density, YoloTheme.material)
 
     /** Compose repaints by itself, but XML screens take the new colours only when the activity is created again. */
     private fun leave() {

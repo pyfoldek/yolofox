@@ -6,6 +6,7 @@
 
 package mozilla.components.compose.base.theme
 
+import androidx.compose.runtime.mutableStateOf
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.material3.ColorScheme
@@ -60,6 +61,7 @@ object YoloTheme {
     private var seedState by mutableIntStateOf(DEFAULT_SEED)
     private var cornerState by mutableFloatStateOf(1f)
     private var densityState by mutableIntStateOf(0)
+    private var materialState by mutableStateOf(false)
 
     private val cache = ConcurrentHashMap<YoloMode, Map<String, Int>>()
 
@@ -88,20 +90,30 @@ object YoloTheme {
             prefs?.edit()?.putInt("density", densityState)?.apply()
         }
 
+    /** The look before neobrutalism: no outlines, soft colours, ordinary titles. */
+    var material: Boolean
+        get() = materialState
+        set(value) {
+            materialState = value
+            cache.clear()
+            prefs?.edit()?.putBoolean("material", value)?.apply()
+        }
+
     /** Reads the saved look. Must run before the first screen is created. */
     fun load(context: Context) {
         val saved = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         seedState = saved.getInt("seed", DEFAULT_SEED)
         cornerState = saved.getFloat("corner", 1f).coerceIn(MIN_CORNER, MAX_CORNER)
         densityState = saved.getInt("density", 0).coerceIn(0, 2)
+        materialState = saved.getBoolean("material", false)
         cache.clear()
         prefs = saved
     }
 
     /** Every colour role for [mode] by its resource name without the `fx_mobile_` prefix. */
     fun roles(mode: YoloMode): Map<String, Int> {
-        val current = seedState
-        return cache[mode] ?: buildRoles(current, mode).also { if (current == seedState) cache[mode] = it }
+        val current = seedState to materialState
+        return cache[mode] ?: buildRoles(current.first, mode).also { if (current == seedState to materialState) cache[mode] = it }
     }
 
     /** One colour role, see [roles]. */
@@ -196,6 +208,7 @@ object YoloTheme {
             put("icon_private", s.primary.toArgb())
             put("layer_color_2", s.surfaceContainer.toArgb())
             put("layer_color_3", s.surfaceContainerHigh.toArgb())
+            if (materialState) this["sheet_outline"] = s.surfaceContainer.toArgb()
         }
     }
 

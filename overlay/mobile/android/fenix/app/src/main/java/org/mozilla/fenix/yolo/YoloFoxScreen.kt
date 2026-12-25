@@ -77,6 +77,10 @@ internal fun YoloFoxScreen(
 
             Title(R.string.yolo_group_look)
             Block(top) {
+                Label(R.string.yolo_design)
+                Designs()
+            }
+            Block(middle) {
                 Label(R.string.yolo_accent, R.string.yolo_accent_summary)
                 Swatches()
             }
@@ -257,11 +261,25 @@ private fun Swatches() {
 }
 
 @Composable
-private fun Densities() {
-    val names = listOf(R.string.yolo_density_0, R.string.yolo_density_1, R.string.yolo_density_2)
+private fun Densities() =
+    Segments(
+        listOf(R.string.yolo_density_0, R.string.yolo_density_1, R.string.yolo_density_2),
+        YoloTheme.density,
+    ) {
+        YoloTheme.density = it
+    }
+
+@Composable
+private fun Designs() =
+    Segments(listOf(R.string.yolo_design_new, R.string.yolo_design_material), if (YoloTheme.material) 1 else 0) {
+        YoloTheme.material = it == 1
+    }
+
+@Composable
+private fun Segments(names: List<Int>, chosen: Int, onSelect: (Int) -> Unit) {
     Row(modifier = Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
         names.forEachIndexed { index, name ->
-            val selected = YoloTheme.density == index
+            val selected = chosen == index
             val start = if (index == 0 || selected) 24.dp else 8.dp
             val end = if (index == names.lastIndex || selected) 24.dp else 8.dp
             Box(
@@ -273,7 +291,7 @@ private fun Densities() {
                             if (selected) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.surfaceContainerHighest
                         )
-                        .selectable(selected = selected, role = Role.RadioButton) { YoloTheme.density = index },
+                        .selectable(selected = selected, role = Role.RadioButton) { onSelect(index) },
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
