@@ -16,16 +16,8 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.math.atan2
-import kotlin.math.cbrt
-import kotlin.math.cos
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.pow
-import kotlin.math.roundToInt
-import kotlin.math.sin
-import kotlin.math.sqrt
 
 /** The four looks the app can have. */
 enum class YoloMode {
@@ -157,125 +149,69 @@ object YoloTheme {
         )
     }
 
-    @Suppress("LongMethod", "CyclomaticComplexMethod")
+    /** The colours of [mode]; tools/colors.py reads the table below. */
     private fun buildRoles(seedColor: Int, mode: YoloMode): Map<String, Int> {
-        val (seedChroma, hue) = chromaAndHue(seedColor)
-        // Private tabs keep the same accent, but their background is visibly tinted with it.
-        val private = mode == YoloMode.PRIVATE
-        val primary = max(0.12, min(0.20, seedChroma))
-        val secondary = 0.05
-        val neutral = if (private) 0.05 else 0.022
-        val variant = if (private) 0.06 else 0.035
-        val light = mode == YoloMode.LIGHT
-        val oled = mode == YoloMode.OLED
-
-        fun t(chroma: Double, lightTone: Int, darkTone: Int) = tone(if (light) lightTone else darkTone, chroma, hue)
-        fun e(lightTone: Int, darkTone: Int) = tone(if (light) lightTone else darkTone, 0.17, 29.0)
-        fun surface(lightTone: Int, darkTone: Int, oledTone: Int) = t(neutral, lightTone, if (oled) oledTone else darkTone)
-
+        val plain = yoloScheme(Color(seedColor), dark = mode != YoloMode.LIGHT, amoled = mode == YoloMode.OLED)
+        val s = if (mode == YoloMode.PRIVATE) plain.tinted(seedColor) else plain
         return buildMap {
-            put("primary", t(primary, 40, 80))
-            put("on_primary", t(primary, 100, 20))
-            put("primary_container", t(primary, 90, 30))
-            put("on_primary_container", t(primary, 10, 90))
-            put("primary_inverse", t(primary, 80, 40))
-            put("secondary", t(secondary, 40, 80))
-            put("on_secondary", t(secondary, 100, 20))
-            put("secondary_container", t(secondary, 90, 30))
-            put("on_secondary_container", t(secondary, 10, 90))
-            put("tertiary", t(primary, 40, 80))
-            put("on_tertiary", t(primary, 100, 20))
-            put("tertiary_container", t(primary, 90, 30))
-            put("on_tertiary_container", t(primary, 10, 90))
-            put("background", surface(98, 6, 0))
-            put("on_background", t(neutral, 10, 90))
-            put("surface", surface(98, 6, 0))
-            put("on_surface", t(neutral, 10, 90))
-            put("surface_variant", surface(90, 22, 17))
-            put("on_surface_variant", t(variant, 30, 80))
-            put("surface_inverse", t(neutral, 20, 90))
-            put("on_surface_inverse", t(neutral, 95, 20))
-            put("error", e(40, 80))
-            put("on_error", e(100, 20))
-            put("error_container", e(90, 30))
-            put("on_error_container", e(10, 90))
-            put("outline", t(variant, 50, 60))
-            put("outline_variant", t(variant, 80, 30))
-            put("sheet_outline", surface(98, 12, 12))
-            put("surface_bright", surface(94, 17, 12))
-            put("surface_dim", surface(87, 4, 0))
-            put("surface_container_lowest", surface(100, 4, 0))
-            put("surface_container_low", surface(96, 10, 4))
-            put("surface_container", surface(94, 12, 8))
-            put("surface_container_high", surface(92, 17, 12))
-            put("surface_container_highest", surface(90, 22, 17))
-            put("surface_container_selected", t(secondary, 90, 30))
-            put("surface_dim_variant", surface(96, 10, 4))
-            put("autofill_text", t(primary, 80, 40))
-            put("selected_text", t(primary, 80, 40))
-            put("icon_private", t(primary, 40, 80))
-            put("layer_color_2", surface(94, 12, 8))
-            put("layer_color_3", surface(92, 17, 12))
+            put("primary", s.primary.toArgb())
+            put("on_primary", s.onPrimary.toArgb())
+            put("primary_container", s.primaryContainer.toArgb())
+            put("on_primary_container", s.onPrimaryContainer.toArgb())
+            put("primary_inverse", s.inversePrimary.toArgb())
+            put("secondary", s.onSurfaceVariant.toArgb())
+            put("on_secondary", s.surfaceContainer.toArgb())
+            put("secondary_container", s.secondaryContainer.toArgb())
+            put("on_secondary_container", s.onSecondaryContainer.toArgb())
+            put("tertiary", s.primary.toArgb())
+            put("on_tertiary", s.onPrimary.toArgb())
+            put("tertiary_container", s.tertiaryContainer.toArgb())
+            put("on_tertiary_container", s.onTertiaryContainer.toArgb())
+            put("background", s.background.toArgb())
+            put("on_background", s.onBackground.toArgb())
+            put("surface", s.surface.toArgb())
+            put("on_surface", s.onSurface.toArgb())
+            put("surface_variant", s.surfaceContainerHighest.toArgb())
+            put("on_surface_variant", s.onSurfaceVariant.toArgb())
+            put("surface_inverse", s.inverseSurface.toArgb())
+            put("on_surface_inverse", s.inverseOnSurface.toArgb())
+            put("error", s.error.toArgb())
+            put("on_error", s.onError.toArgb())
+            put("error_container", s.errorContainer.toArgb())
+            put("on_error_container", s.onErrorContainer.toArgb())
+            put("outline", s.outline.toArgb())
+            put("outline_variant", s.outlineVariant.toArgb())
+            put("sheet_outline", s.onSurface.toArgb())
+            put("surface_bright", s.surfaceContainer.toArgb())
+            put("surface_dim", s.surfaceContainerLow.toArgb())
+            put("surface_container_lowest", s.surfaceContainerLowest.toArgb())
+            put("surface_container_low", s.surfaceContainerLow.toArgb())
+            put("surface_container", s.surfaceContainer.toArgb())
+            put("surface_container_high", s.surfaceContainerHigh.toArgb())
+            put("surface_container_highest", s.surfaceContainerHighest.toArgb())
+            put("surface_container_selected", s.secondaryContainer.toArgb())
+            put("surface_dim_variant", s.surfaceContainerLow.toArgb())
+            put("autofill_text", s.inversePrimary.toArgb())
+            put("selected_text", s.inversePrimary.toArgb())
+            put("icon_private", s.primary.toArgb())
+            put("layer_color_2", s.surfaceContainer.toArgb())
+            put("layer_color_3", s.surfaceContainerHigh.toArgb())
         }
     }
 
-    private fun toneToL(tone: Int): Double {
-        if (tone <= 0) return 0.0
-        if (tone >= 100) return 1.0
-        val y = if (tone > 8) ((tone + 16) / 116.0).pow(3) else tone / 903.3
-        return cbrt(y)
-    }
-
-    /** A colour of the given lightness; chroma is lowered until the screen can show it. */
-    private fun tone(tone: Int, chroma: Double, hue: Double): Int {
-        val l = toneToL(tone)
-        var c = chroma
-        var rgb = oklchToLinear(l, c, hue)
-        repeat(32) {
-            if (rgb.all { it in -0.0015..1.0015 }) return pack(rgb)
-            c *= 0.92
-            rgb = oklchToLinear(l, c, hue)
-        }
-        return pack(rgb)
-    }
-
-    private fun oklchToLinear(l: Double, c: Double, hue: Double): DoubleArray {
-        val rad = Math.toRadians(hue)
-        val a = c * cos(rad)
-        val b = c * sin(rad)
-        val x = (l + 0.3963377774 * a + 0.2158037573 * b).pow(3)
-        val y = (l - 0.1055613458 * a - 0.0638541728 * b).pow(3)
-        val z = (l - 0.0894841775 * a - 1.2914855480 * b).pow(3)
-        return doubleArrayOf(
-            4.0767416621 * x - 3.3077115913 * y + 0.2309699292 * z,
-            -1.2684380046 * x + 2.6097574011 * y - 0.3413193965 * z,
-            -0.0041960863 * x - 0.7034186147 * y + 1.7076147010 * z,
+    /** Private tabs keep the same accent, but their background is visibly tinted with it. */
+    private fun ColorScheme.tinted(seedColor: Int): ColorScheme {
+        val tone = Tones(oklch(Color(seedColor)).first, PRIVATE_CHROMA)
+        return copy(
+            background = tone(10),
+            surface = tone(10),
+            surfaceContainerLowest = tone(7),
+            surfaceContainerLow = tone(14),
+            surfaceContainer = tone(18),
+            surfaceContainerHigh = tone(24),
+            surfaceContainerHighest = tone(29),
         )
     }
 
-    private fun pack(linear: DoubleArray): Int {
-        fun channel(v: Double): Int {
-            val x = v.coerceIn(0.0, 1.0)
-            val s = if (x <= 0.0031308) 12.92 * x else 1.055 * x.pow(1 / 2.4) - 0.055
-            return (s * 255).roundToInt().coerceIn(0, 255)
-        }
-        return (0xFF shl 24) or (channel(linear[0]) shl 16) or (channel(linear[1]) shl 8) or channel(linear[2])
-    }
-
-    private fun chromaAndHue(color: Int): Pair<Double, Double> {
-        fun lin(shift: Int): Double {
-            val s = ((color shr shift) and 0xFF) / 255.0
-            return if (s <= 0.04045) s / 12.92 else ((s + 0.055) / 1.055).pow(2.4)
-        }
-        val r = lin(16)
-        val g = lin(8)
-        val b = lin(0)
-        val x = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
-        val y = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
-        val z = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
-        val oa = 1.9779984951 * x - 2.4285922050 * y + 0.4505937099 * z
-        val ob = 0.0259040371 * x + 0.7827717662 * y - 0.8086757660 * z
-        val hue = Math.toDegrees(atan2(ob, oa))
-        return sqrt(oa * oa + ob * ob) to (if (hue < 0) hue + 360 else hue)
-    }
+    private const val PRIVATE_CHROMA = 0.06
 }

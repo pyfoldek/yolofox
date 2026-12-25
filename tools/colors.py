@@ -6,56 +6,27 @@ fx_mobile_* names (used by Firefox layouts) point at yolo_<mode>_<role>, and the
 replaced at run time when the accent changes. They live only in values/, never in values-night/:
 a runtime override without a night qualifier would lose to a night value.
 """
-import math, re, pathlib
+import pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import paints
 APP = pathlib.Path(__file__).resolve().parent.parent / 'upstream/mobile/android/fenix/app/src/main'
 KT = APP.parents[3] / 'android-components/components/compose/base/src/main/java/mozilla/components/compose/base/theme/YoloTheme.kt'
-SEED = 0x6750A4
-cb = lambda v: math.copysign(abs(v) ** (1 / 3), v)
-
-def chroma_hue(c):
-    f = lambda s: s / 12.92 if s <= .04045 else ((s + .055) / 1.055) ** 2.4
-    r, g, b = (f(((c >> k) & 255) / 255) for k in (16, 8, 0))
-    x = cb(.4122214708 * r + .5363325363 * g + .0514459929 * b)
-    y = cb(.2119034982 * r + .6806995451 * g + .1073969566 * b)
-    z = cb(.0883024619 * r + .2817188376 * g + .6299787005 * b)
-    a = 1.9779984951 * x - 2.4285922050 * y + .4505937099 * z
-    q = .0259040371 * x + .7827717662 * y - .8086757660 * z
-    return math.hypot(a, q), math.degrees(math.atan2(q, a)) % 360
-
-def tone(t, c, h):
-    l = 0 if t <= 0 else 1 if t >= 100 else cb(((t + 16) / 116) ** 3 if t > 8 else t / 903.3)
-    def lin(c):
-        a, b = c * math.cos(math.radians(h)), c * math.sin(math.radians(h))
-        x = (l + .3963377774 * a + .2158037573 * b) ** 3
-        y = (l - .1055613458 * a - .0638541728 * b) ** 3
-        z = (l - .0894841775 * a - 1.2914855480 * b) ** 3
-        return (4.0767416621 * x - 3.3077115913 * y + .2309699292 * z,
-                -1.2684380046 * x + 2.6097574011 * y - .3413193965 * z,
-                -.0041960863 * x - .7034186147 * y + 1.7076147010 * z)
-    v = lin(c)
-    for _ in range(32):
-        if all(-.0015 <= i <= 1.0015 for i in v): break
-        c *= .92; v = lin(c)
-    out = 0
-    for i in v:
-        i = min(1, max(0, i))
-        s = 12.92 * i if i <= .0031308 else 1.055 * i ** (1 / 2.4) - .055
-        out = out << 8 | round(s * 255)
-    return '#%06X' % out
+SEED = '#6750A4'
+# Compose name: role in paints.py, where they differ
+NAMES = dict(onPrimaryContainer='onContainer', onSecondaryContainer='onContainer', onTertiaryContainer='onContainer',
+             onErrorContainer='onContainer', onBackground='onSurface', surface='background', inverseSurface='inverse',
+             inverseOnSurface='onInverse', surfaceContainerLowest='lowest', surfaceContainerLow='low', surfaceContainer='card',
+             surfaceContainerHigh='high', surfaceContainerHighest='highest')
 
 def roles(mode):
     """Reads the role table from YoloTheme.kt, so there is one source of truth."""
-    sc, hue = chroma_hue(SEED)
-    light, oled, priv = mode == 'light', mode == 'oled', mode == 'private'
-    ch = dict(primary=max(.12, min(.2, sc)), secondary=.05,
-              neutral=.05 if priv else .022, variant=.06 if priv else .035)
-    out = {}
-    for name, fn, args in re.findall(r'put\("(\w+)", (t|e|surface)\(([^)]*)\)\)', KT.read_text()):
-        a = [x.strip() for x in args.split(',')]
-        if fn == 't': out[name] = tone(int(a[1] if light else a[2]), ch[a[0]], hue)
-        elif fn == 'e': out[name] = tone(int(a[0] if light else a[1]), .17, 29)
-        else: out[name] = tone(int(a[0] if light else a[2] if oled else a[1]), ch['neutral'], hue)
-    return out
+    s = paints.scheme(SEED, mode != 'light', mode == 'oled')
+    hue, chroma = paints.oklch(SEED)
+    s['inversePrimary'] = paints.tone(hue, min(.20, max(.13, chroma)), 80 if mode == 'light' else 34)
+    if mode == 'private':
+        s.update({r: paints.tone(hue, .06, t) for r, t in dict(background=10, lowest=7, low=14, card=18, high=24, highest=29).items()})
+    return {n: s[NAMES.get(r, r)] for n, r in re.findall(r'put\("(\w+)", s\.(\w+)\.toArgb\(\)\)', KT.read_text())}
 
 MODES = ('light', 'dark', 'oled', 'private')
 table = {m: roles(m) for m in MODES}

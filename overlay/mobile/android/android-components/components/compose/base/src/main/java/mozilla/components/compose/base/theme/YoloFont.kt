@@ -24,18 +24,30 @@ private fun weight(value: Int) =
 /** The rounded interface font, one variable file for every weight. */
 val YoloFontFamily = FontFamily(weight(400), weight(500), weight(600), weight(700))
 
+/** The wide font of screen titles. */
+val YoloWideFamily =
+    FontFamily(
+        Font(
+            resId = R.font.yolo_wide,
+            weight = FontWeight.Bold,
+            variationSettings = FontVariation.Settings(FontVariation.weight(700)),
+        )
+    )
+
+private fun TextStyle.wide() = copy(fontFamily = YoloWideFamily, fontWeight = FontWeight.Bold, fontSize = fontSize * 0.86f)
+
 private fun TextStyle.yolo() = copy(fontFamily = YoloFontFamily)
 
 internal val yoloTypography =
     Typography().run {
         copy(
-            displayLarge = displayLarge.yolo(),
-            displayMedium = displayMedium.yolo(),
-            displaySmall = displaySmall.yolo(),
-            headlineLarge = headlineLarge.yolo(),
-            headlineMedium = headlineMedium.yolo(),
-            headlineSmall = headlineSmall.yolo(),
-            titleLarge = titleLarge.yolo(),
+            displayLarge = displayLarge.wide(),
+            displayMedium = displayMedium.wide(),
+            displaySmall = displaySmall.wide(),
+            headlineLarge = headlineLarge.wide(),
+            headlineMedium = headlineMedium.wide(),
+            headlineSmall = headlineSmall.wide(),
+            titleLarge = titleLarge.wide(),
             titleMedium = titleMedium.yolo(),
             titleSmall = titleSmall.yolo(),
             bodyLarge = bodyLarge.yolo(),
