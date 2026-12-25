@@ -105,7 +105,7 @@ private val mine = Regex("^Y[Oo][Ll][Oo]|Внешний|^Вид$|Оформле�
 
 /** The colour behind a screen called [key]. It never meets the colours of the cards on it. */
 fun paper(seed: Color, dark: Boolean, amoled: Boolean, key: String): Color {
-    val own = scheme(seed, dark, amoled).background
+    val own = yoloScheme(seed, dark, amoled).background
     val (hue, chroma) = oklch(seed)
     // the first screen and the one where the colour is chosen show that very colour
     if (dark || chroma < 0.02 || mine.containsMatchIn(key)) return own
